@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B0F1A">
+<title>LifeHub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bg:'#0B0F1A', card:'#161E2E', borda:'#2A3550', destaque:'#C6FF00', secundario:'#8B5CF6', menta:'#00E5A0', txt:'#FFFFFF', txt2:'#9AA5B8', alerta:'#FF4D6D' },
+  borderRadius: { card:'22px' }
+}}}
+</script>
+<style>
+  html,body{height:100%;margin:0;background:#0B0F1A;font-family:Inter,system-ui,sans-serif;color:#fff;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
+  body{padding-bottom:env(safe-area-inset-bottom);}
+  *{-webkit-tap-highlight-color:transparent;box-sizing:border-box;}
+  .card{background:#161E2E;border:1px solid #2A3550;border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.35);}
+  .btn-prim{background:#C6FF00;color:#0B0F1A;font-weight:700;border-radius:16px;transition:.15s;}
+  .btn-prim:active{transform:scale(.97);}
+  .grad-logo{background:linear-gradient(135deg,#C6FF00,#00E5A0);}
+  .grad-cofre{background:linear-gradient(135deg,#C6FF00,#00E5A0);box-shadow:0 0 30px rgba(198,255,0,.35);}
+  .prog-bg{background:#2A3550;border-radius:999px;overflow:hidden;}
+  .prog-fill{background:linear-gradient(90deg,#C6FF00,#00E5A0);height:100%;border-radius:999px;transition:width .5s;}
+  .prog-fill.red{background:#FF4D6D;}
+  input,select,textarea{background:#0B0F1A;border:1px solid #2A3550;color:#fff;border-radius:12px;padding:12px;width:100%;outline:none;font-size:16px;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{border-color:#C6FF00;}
+  .tabbtn{color:#9AA5B8;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;flex:1;transition:.2s;}
+  .tabbtn.active{color:#C6FF00;}
+  .hide{display:none!important;}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);}
+  .modal-box{background:#161E2E;border:1px solid #2A3550;border-radius:22px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;padding:20px;}
+  .modal-full{position:fixed;inset:0;background:#0B0F1A;z-index:200;overflow-y:auto;padding:16px;padding-bottom:env(safe-area-inset-bottom);}
+  .err{color:#FF4D6D;font-size:12px;margin-top:4px;}
+  .fade{animation:fade .3s;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .confete{position:fixed;width:10px;height:10px;z-index:9999;pointer-events:none;animation:cair 2.5s linear forwards;}
+  @keyframes cair{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+  .breath-in{animation:breathIn 4s ease-in-out forwards;}
+  .breath-out{animation:breathOut 6s ease-in-out forwards;}
+  @keyframes breathIn{from{transform:scale(.6);}to{transform:scale(1.4);}}
+  @keyframes breathOut{from{transform:scale(1.4);}to{transform:scale(.6);}}
+  .burn{animation:burn 1s forwards;}
+  @keyframes burn{to{opacity:0;transform:scale(.5) rotate(20deg);filter:blur(8px);}}
+  .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .scroll-x::-webkit-scrollbar{display:none;}
+  .chip{border:1px solid #2A3550;border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap;color:#9AA5B8;transition:.2s;background:#0B0F1A;}
+  .chip:active{transform:scale(.95);}
+  .chip.active{background:#C6FF00;color:#0B0F1A;border-color:#C6FF00;font-weight:700;}
+  .chip.sug{border-color:#8B5CF6;color:#8B5CF6;}
+  .wrap{max-width:600px;margin:0 auto;padding:16px;padding-bottom:110px;}
+  .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#00E5A0;color:#0B0F1A;padding:10px 20px;border-radius:999px;font-weight:700;z-index:10000;animation:fade .3s;max-width:90%;text-align:center;font-size:14px;}
+  .sug-card{background:linear-gradient(135deg,rgba(198,255,0,.08),rgba(0,229,160,.08));border:1px solid rgba(198,255,0,.3);}
+  .ico-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid #2A3550;background:#0B0F1A;font-size:14px;flex-shrink:0;}
+  .ico-btn:active{transform:scale(.9);}
+  .list-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #2A3550;}
+  .list-row:last-child{border-bottom:none;}
+  .riscado{text-decoration:line-through;opacity:.5;}
+  .bolha{max-width:80%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.4;animation:fade .3s;word-wrap:break-word;}
+  .bolha.ia{background:#161E2E;border:1px solid #2A3550;border-bottom-left-radius:4px;align-self:flex-start;}
+  .bolha.eu{background:linear-gradient(135deg,#C6FF00,#00E5A0);color:#0B0F1A;font-weight:500;border-bottom-right-radius:4px;align-self:flex-end;}
+  .anim-muscle{font-size:64px;text-align:center;animation:pump 2s ease-in-out infinite;}
+  @keyframes pump{0%,100%{transform:scale(1) rotate(0);}50%{transform:scale(1.15) rotate(-5deg);}}
+  .anim-squat{animation:squat 2s ease-in-out infinite;}
+  @keyframes squat{0%,100%{transform:translateY(0);}50%{transform:translateY(15px);}}
+  .circle-calma{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#C6FF00,#00E5A0);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#0B0F1A;box-shadow:0 0 60px rgba(198,255,0,.5);margin:0 auto;}
+  .chk{width:24px;height:24px;border-radius:8px;border:2px solid #2A3550;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;background:#0B0F1A;}
+  .chk.on{background:#C6FF00;border-color:#C6FF00;color:#0B0F1A;font-weight:900;}
+  .passo{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #2A3550;}
+  .passo:last-child{border-bottom:none;}
+  .passo-num{width:28px;height:28px;border-radius:50%;background:#C6FF00;color:#0B0F1A;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;font-size:13px;}
+  .yt-box{position:relative;width:100%;padding-bottom:56.25%;border-radius:16px;overflow:hidden;background:#000;margin-bottom:12px;}
+  .yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+  .agenda-dia{background:#0B0F1A;border:1px solid #2A3550;border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;min-width:44px;}
+  .agenda-dia.on{background:#C6FF00;color:#0B0F1A;border-color:#C6FF00;font-weight:700;}
+  .agenda-dia.treino{background:rgba(0,229,160,.15);border-color:#00E5A0;color:#00E5A0;}
+  .agenda-dia.treino.on{background:#00E5A0;color:#0B0F1A;}
+</style>
+</head>
+<body>
+
+<div id="screenLogin" class="min-h-screen flex flex-col items-center justify-center p-6" style="min-height:100vh;">
+  <div class="w-20 h-20 rounded-3xl grad-logo flex items-center justify-center text-4xl font-black text-bg mb-4">L</div>
+  <h1 class="text-3xl font-black mb-1">LifeHub</h1>
+  <p class="text-txt2 mb-8 text-center">Sua vida, suas metas, seu futuro.</p>
+  <div class="w-full max-w-sm space-y-3">
+    <button onclick="loginGoogle()" class="w-full bg-white text-gray-900 font-bold py-3 rounded-2xl flex items-center justify-center gap-2">🔍 Continuar com Google</button>
+    <button onclick="loginApple()" class="w-full bg-black text-white font-bold py-3 rounded-2xl flex items-center justify-center gap-2 border border-borda">🍎 Continuar com Apple</button>
+    <div class="text-center text-txt2 text-sm py-2">ou</div>
+    <button onclick="abrirCadastro()" class="w-full btn-prim py-3">Criar conta com E-mail</button>
+    <button onclick="abrirLogin()" class="w-full border border-borda py-3 rounded-2xl font-bold">Entrar</button>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="wrap" id="conteudo"></div>
+  <div class="fixed bottom-0 left-0 right-0 bg-bg border-t border-borda flex" style="padding-bottom:env(safe-area-inset-bottom);z-index:50;">
+    <button class="tabbtn" data-tab="inicio" onclick="irTab('inicio')"><span class="text-xl">🏠</span>Início</button>
+    <button class="tabbtn" data-tab="metas" onclick="irTab('metas')"><span class="text-xl">🎯</span>Metas</button>
+    <button class="tabbtn" data-tab="add" onclick="abrirAdd()"><span class="text-3xl leading-none" style="color:#C6FF00;">➕</span></button>
+    <button class="tabbtn" data-tab="dinheiro" onclick="irTab('dinheiro')"><span class="text-xl">💰</span>Dinheiro</button>
+    <button class="tabbtn" data-tab="perfil" onclick="irTab('perfil')"><span class="text-xl">👤</span>Perfil</button>
+  </div>
+</div>
+
+<div id="modais"></div>
+<div id="telaCheia"></div>
+
+<script>
+const KEY='lifehub_dados';
+let D=null, tabAtual='inicio', temp={};
+
+function dadosPadrao(){
+  return {
+    usuario:null, pin:null, logado:false,
+    dinheiro:{ receitas:[], despesas:[], orcamentos:{}, contas:[], desejos:[], compras:[], comprasOrcamento:0, desafio:null, desafioHist:[] },
+    cofre:{ depositos:[], meta:15000 },
+    metas:[],
+    saude:{ habitos:[], agua:0, aguaData:'', sono:[], pesos:[], treinos:[], treinoHoje:null, agendaTreinos:[], humor:[], diario:[], desabafos:[], evolucao:[], dietaHoje:null, equipamentos:[], ansiedadeHist:[] },
+    rotina:{ agenda:[], prioridades:['','',''], checklist:[], pomodoro:25, lembretes:[], ideias:[], notas:[], limpeza:{} },
+    config:{ tema:'escuro', cor:'#C6FF00', notif:true, esconder:false, xp:0, pessoaConfianca:{nome:'',tel:''} },
+    sonhos:[]
+  };
+}
+function carregar(){
+  try{ const r=localStorage.getItem(KEY); D=r?JSON.parse(r):dadosPadrao(); }
+  catch(e){ D=dadosPadrao(); }
+  const b=dadosPadrao();
+  D=Object.assign({},b,D);
+  D.dinheiro=Object.assign({},b.dinheiro,D.dinheiro||{});
+  D.cofre=Object.assign({},b.cofre,D.cofre||{});
+  D.cofre.depositos=D.cofre.depositos||[];
+  if(!D.cofre.meta||D.cofre.meta<=0) D.cofre.meta=15000;
+  D.saude=Object.assign({},b.saude,D.saude||{});
+  if(!Array.isArray(D.saude.agendaTreinos)) D.saude.agendaTreinos=[];
+  D.rotina=Object.assign({},b.rotina,D.rotina||{});
+  D.config=Object.assign({},b.config,D.config||{});
+  D.config.pessoaConfianca=Object.assign({nome:'',tel:''},D.config.pessoaConfianca||{});
+}
+function salvar(){ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){console.warn(e);} }
+function toast(m){ const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200); }
+function fecharModais(){ document.getElementById('modais').innerHTML=''; document.getElementById('telaCheia').innerHTML=''; }
+function modal(h){ document.getElementById('modais').innerHTML='<div class="modal-bg" onclick="if(event.target===this)fecharModais()"><div class="modal-box">'+h+'</div></div>'; }
+function telaCheia(h){ document.getElementById('telaCheia').innerHTML='<div class="modal-full fade">'+h+'</div>'; }
+function emBreve(){ modal('<h3 class="font-bold text-lg mb-3">Em breve</h3><p class="text-txt2 mb-4">Disponível em breve.</p><button onclick="fecharModais()" class="btn-prim w-full py-3">OK</button>'); }
+function fmtR(v){ return 'R$ '+(Number(v)||0).toFixed(2).replace('.',','); }
+function hojeISO(){ return new Date().toISOString().slice(0,10); }
+function dataBR(i){ if(!i)return''; const [a,m,d]=i.split('-'); return d+'/'+m+'/'+a; }
+function mesAtual(){ return hojeISO().slice(0,7); }
+function confete(){ const c=['#C6FF00','#00E5A0','#8B5CF6','#FFF'];for(let i=0;i<40;i++){const d=document.createElement('div');d.className='confete';d.style.left=Math.random()*100+'vw';d.style.top='-20px';d.style.background=c[Math.floor(Math.random()*c.length)];d.style.animationDelay=(Math.random())+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3500);} }
+function ganharXP(n){ D.config.xp=(D.config.xp||0)+n; salvar(); }
+function nivel(){ return Math.min(10,Math.floor((D.config.xp||0)/100)+1); }
+function toggleSenha(id){ const i=document.getElementById(id); i.type=i.type==='password'?'text':'password'; }
+function cofreMeta(){ return D.cofre.meta||15000; }
+function cofreTotal(){ return D.cofre.depositos.reduce((a,d)=>a+(+d.valor||0),0); }
+function uid(){ return Date.now()+''+Math.random().toString(36).slice(2,7); }
+
+// ===== LOGIN =====
+function abrirCadastro(){
+  modal(`<h3 class="font-bold text-xl mb-4">Criar conta</h3>
+    <label class="text-sm text-txt2">Nome completo</label><input id="cadNome"><div id="errNome" class="err"></div>
+    <label class="text-sm text-txt2 mt-3 block">E-mail</label><input id="cadEmail" type="email"><div id="errEmail" class="err"></div>
+    <label class="text-sm text-txt2 mt-3 block">Senha (mín. 8)</label><div class="relative"><input id="cadSenha" type="password"><button onclick="toggleSenha('cadSenha')" class="absolute right-3 top-3 text-txt2">👁️</button></div><div id="errSenha" class="err"></div>
+    <label class="text-sm text-txt2 mt-3 block">Confirmar senha</label><input id="cadConf" type="password"><div id="errConf" class="err"></div>
+    <label class="text-sm text-txt2 mt-3 block">Foto (opcional)</label><input id="cadFoto" type="file" accept="image/*" class="text-sm">
+    <button onclick="criarConta()" class="btn-prim w-full py-3 mt-4">Criar conta</button>
+    <button onclick="fecharModais()" class="w-full py-3 mt-2 text-txt2">Cancelar</button>`);
+}
+function criarConta(){
+  const nome=document.getElementById('cadNome').value.trim();
+  const email=document.getElementById('cadEmail').value.trim();
+  const senha=document.getElementById('cadSenha').value;
+  const conf=document.getElementById('cadConf').value;
+  let ok=true;
+  ['errNome','errEmail','errSenha','errConf'].forEach(i=>document.getElementById(i).textContent='');
+  if(!nome){document.getElementById('errNome').textContent='Nome obrigatório';ok=false;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('errEmail').textContent='E-mail inválido';ok=false;}
+  if(senha.length<8){document.getElementById('errSenha').textContent='Mínimo 8 caracteres';ok=false;}
+  if(senha!==conf){document.getElementById('errConf').textContent='Senhas não coincidem';ok=false;}
+  if(!ok)return;
+  try{
+    const fi=document.getElementById('cadFoto');
+    const fin=(foto)=>{ D.usuario={nome,email,senha,foto:foto||null,bio:'',cidade:'',criado:Date.now()}; D.logado=true; D.pin=null; salvar(); fecharModais(); pedirPIN(); };
+    if(fi.files&&fi.files[0]){const r=new FileReader();r.onload=e=>fin(e.target.result);r.readAsDataURL(fi.files[0]);}else fin(null);
+  }catch(e){ toast('Erro'); }
+}
+function abrirLogin(){
+  modal(`<h3 class="font-bold text-xl mb-4">Entrar</h3>
+    <label class="text-sm text-txt2">E-mail</label><input id="logEmail" type="email"><div id="errLogEmail" class="err"></div>
+    <label class="text-sm text-txt2 mt-3 block">Senha</label><div class="relative"><input id="logSenha" type="password"><button onclick="toggleSenha('logSenha')" class="absolute right-3 top-3 text-txt2">👁️</button></div><div id="errLogSenha" class="err"></div>
+    <button onclick="fazerLogin()" class="btn-prim w-full py-3 mt-4">Entrar</button>
+    <button onclick="abrirEsqueci()" class="w-full py-2 mt-2 text-destaque text-sm">Esqueci minha senha</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2">Cancelar</button>`);
+}
+function fazerLogin(){
+  const email=document.getElementById('logEmail').value.trim();
+  const senha=document.getElementById('logSenha').value;
+  document.getElementById('errLogEmail').textContent='';
+  document.getElementById('errLogSenha').textContent='';
+  if(!D.usuario){document.getElementById('errLogEmail').textContent='Nenhuma conta.';return;}
+  if(D.usuario.email!==email){document.getElementById('errLogEmail').textContent='E-mail não encontrado';return;}
+  if(D.usuario.senha!==senha){document.getElementById('errLogSenha').textContent='Senha incorreta';return;}
+  D.logado=true; salvar(); fecharModais(); iniciarApp();
+}
+function abrirEsqueci(){
+  modal(`<h3 class="font-bold mb-3">Redefinir senha</h3>
+    <input id="recEmail" placeholder="E-mail"><div id="errRec" class="err"></div>
+    <input id="recSenha" type="password" placeholder="Nova senha" class="mt-2">
+    <button onclick="redefinir()" class="btn-prim w-full py-3 mt-3">Redefinir</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function redefinir(){
+  const email=document.getElementById('recEmail').value.trim();
+  const senha=document.getElementById('recSenha').value;
+  if(!D.usuario||D.usuario.email!==email){document.getElementById('errRec').textContent='E-mail não encontrado';return;}
+  if(senha.length<8){document.getElementById('errRec').textContent='Mínimo 8 caracteres';return;}
+  D.usuario.senha=senha; salvar(); toast('Senha redefinida!'); fecharModais();
+}
+function loginGoogle(){
+  modal(`<h3 class="font-bold mb-3">Continuar com Google</h3>
+    <input id="gNome" placeholder="Nome"><input id="gEmail" type="email" placeholder="E-mail" class="mt-2"><div id="errG" class="err"></div>
+    <button onclick="simularSocial('google')" class="btn-prim w-full py-3 mt-3">Continuar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function loginApple(){
+  modal(`<h3 class="font-bold mb-3">Continuar com Apple</h3>
+    <input id="aNome" placeholder="Nome"><input id="aEmail" type="email" placeholder="E-mail" class="mt-2"><div id="errA" class="err"></div>
+    <button onclick="simularSocial('apple')" class="btn-prim w-full py-3 mt-3">Continuar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function simularSocial(t){
+  const nome=document.getElementById(t==='google'?'gNome':'aNome').value.trim();
+  const email=document.getElementById(t==='google'?'gEmail':'aEmail').value.trim();
+  const err=document.getElementById(t==='google'?'errG':'errA');
+  if(!nome){err.textContent='Nome obrigatório';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='E-mail inválido';return;}
+  D.usuario={nome,email,senha:null,foto:null,bio:'',cidade:'',criado:Date.now()};
+  D.logado=true; D.pin=null; salvar(); fecharModais(); pedirPIN();
+}
+function pedirPIN(){
+  modal(`<h3 class="font-bold mb-3">Crie seu PIN de 4 dígitos</h3>
+    <input id="pinNovo" type="password" maxlength="4" inputmode="numeric" placeholder="****" style="text-align:center;font-size:24px;letter-spacing:8px;"><div id="errPin" class="err"></div>
+    <button onclick="salvarPin()" class="btn-prim w-full py-3 mt-3">Salvar PIN</button>
+    <button onclick="pularPin()" class="w-full py-2 text-txt2 mt-2">Pular</button>`);
+}
+function salvarPin(){ const p=document.getElementById('pinNovo').value; if(!/^\d{4}$/.test(p)){document.getElementById('errPin').textContent='PIN deve ter 4 dígitos';return;} D.pin=p; salvar(); fecharModais(); iniciarApp(); }
+function pularPin(){ fecharModais(); iniciarApp(); }
+
+// ===== NAV =====
+function iniciarApp(){ document.getElementById('screenLogin').classList.add('hide'); document.getElementById('app').classList.remove('hide'); irTab('inicio'); }
+function irTab(t){
+  tabAtual=t;
+  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  const c=document.getElementById('conteudo');
+  if(t==='inicio')c.innerHTML=renderInicio();
+  else if(t==='metas')c.innerHTML=renderMetas();
+  else if(t==='dinheiro')c.innerHTML=renderDinheiro();
+  else if(t==='perfil')c.innerHTML=renderPerfil();
+  window.scrollTo(0,0);
+}
+
+// ===== INICIO =====
+function fraseDoDia(){
+  const f=['Acredite no seu potencial.','Pequenos passos, grandes conquistas.','Você é mais forte do que imagina.','Um dia de cada vez.','Sua disciplina te levará longe.','Invista em você mesmo.','O futuro é construído hoje.'];
+  return f[new Date().getDate()%f.length];
+}
+function sugestoesInicio(){
+  const mes=mesAtual();
+  const rec=D.dinheiro.receitas.filter(r=>r.data.startsWith(mes)).reduce((a,r)=>a+(+r.valor||0),0);
+  const des=D.dinheiro.despesas.filter(r=>r.data.startsWith(mes)).reduce((a,r)=>a+(+r.valor||0),0);
+  const agua=D.saude.agua||0; const ct=cofreTotal(), cm=cofreMeta(); const s=[];
+  if(ct<100) s.push({i:'🔒',t:'Comece o cofre',d:'R$ 100',a:"abrirGuardarCofre()"});
+  else if(ct<cm) s.push({i:'🔒',t:'Rumo à meta',d:`Faltam ${fmtR(cm-ct)}`,a:"abrirGuardarCofre()"});
+  if(agua<8) s.push({i:'💧',t:'Beba água',d:`Faltam ${8-agua}`,a:"adicionarAgua()"});
+  if(des>rec && des>0) s.push({i:'📉',t:'Gastos altos',d:'Revise',a:"abrirAddTransacao('despesa')"});
+  if(!D.saude.treinoHoje) s.push({i:'💪',t:'Treino hoje',d:'Gerar',a:"abrirGerarTreino()"});
+  if(!D.saude.dietaHoje) s.push({i:'🍽️',t:'Dieta',d:'Gerar',a:"abrirDieta()"});
+  return s.slice(0,4);
+}
+function treinoAgendadoHoje(){
+  return D.saude.agendaTreinos.find(a=>a.data===hojeISO());
+}
+function renderInicio(){
+  const u=D.usuario||{nome:'Usuário',foto:null};
+  const mes=mesAtual();
+  const rec=D.dinheiro.receitas.filter(r=>r.data.startsWith(mes)).reduce((a,r)=>a+(+r.valor||0),0);
+  const des=D.dinheiro.despesas.filter(r=>r.data.startsWith(mes)).reduce((a,r)=>a+(+r.valor||0),0);
+  const saldo=rec-des;
+  const ct=cofreTotal(), cm=cofreMeta();
+  const pctCofre=Math.min(100,(ct/cm)*100);
+  const hoje=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const metaDia=D.metas.find(m=>!m.concluida);
+  const agua=D.saude.agua||0;
+  const treinosHoje=D.saude.treinos.filter(t=>t.data===hojeISO()).length;
+  const sugs=sugestoesInicio();
+  const th=D.saude.treinoHoje;
+  const dh=D.saude.dietaHoje;
+  const dfc=D.dinheiro.desafio;
+  const agHoje=treinoAgendadoHoje();
+  const comprasPend=D.dinheiro.compras.filter(c=>!c.comprado).slice(0,3);
+  const comprasTotal=D.dinheiro.compras.reduce((a,c)=>a+(c.qtd*c.preco),0);
+  return `
+  <div class="fade">
+    <div class="flex items-center gap-3 mb-4">
+      <div onclick="irTab('perfil')" class="w-12 h-12 rounded-full grad-logo flex items-center justify-center font-black text-bg text-lg overflow-hidden cursor-pointer">${u.foto?`<img src="${u.foto}" style="width:100%;height:100%;object-fit:cover;">`:'L'}</div>
+      <div><div class="font-bold text-xl">Olá, ${u.nome.split(' ')[0]} 👋</div><div class="text-txt2 text-xs capitalize">${hoje}</div></div>
+    </div>
+    <div class="card p-4 mb-4"><div class="text-destaque font-bold text-sm">✨ ${fraseDoDia()}</div></div>
+    <button onclick="abrirAnsiedade()" class="w-full mb-4 p-4 rounded-3xl text-left font-black text-lg flex items-center gap-3" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9);box-shadow:0 8px 24px rgba(139,92,246,.4);"><span class="text-3xl">🫂</span><div><div>TÔ ANSIOSO</div><div class="text-xs font-normal opacity-80">Respira comigo</div></div></button>
+    ${sugs.length?`<div class="mb-4"><div class="text-txt2 text-xs mb-2 font-bold">💡 SUGESTÕES</div><div class="scroll-x flex gap-2 pb-2">${sugs.map(s=>`<button onclick="${s.a}" class="sug-card p-3 rounded-2xl min-w-[150px] text-left"><div class="text-2xl">${s.i}</div><div class="font-bold text-sm mt-1">${s.t}</div><div class="text-txt2 text-xs">${s.d}</div></button>`).join('')}</div></div>`:''}
+    <div class="card p-4 mb-4">
+      <div class="flex justify-between items-center mb-1"><div class="text-txt2 text-xs">META DO DIA</div><button onclick="abrirNovaMeta()" class="text-destaque text-xs">+ Nova</button></div>
+      <div class="font-bold text-lg mb-2">${metaDia?metaDia.nome:'Nenhuma meta'}</div>
+      ${metaDia?`<div class="prog-bg h-3"><div class="prog-fill" style="width:${Math.min(100,(metaDia.atual/metaDia.total)*100)}%"></div></div>`:`<button onclick="abrirNovaMeta()" class="text-destaque text-sm">Criar meta →</button>`}
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="flex justify-between items-center mb-2"><div class="text-txt2 text-xs">MEU DINHEIRO</div><button onclick="irTab('dinheiro')" class="text-destaque text-xs">Ver →</button></div>
+      <div class="text-destaque font-black text-2xl">${D.config.esconder?'•••':fmtR(saldo)}</div>
+      <div class="flex gap-4 text-xs mt-2">
+        <div><span class="text-txt2">Ganhei:</span> <span class="text-menta font-bold">${D.config.esconder?'•••':fmtR(rec)}</span></div>
+        <div><span class="text-txt2">Gastei:</span> <span class="text-alerta font-bold">${D.config.esconder?'•••':fmtR(des)}</span></div>
+      </div>
+    </div>
+    <div class="card p-4 mb-4 grad-cofre" style="border:none;">
+      <div class="flex justify-between items-center mb-1"><div class="text-bg font-black text-sm">🔒 COFRE ${fmtR(cm)}</div><button onclick="abrirAjustarCofre()" class="text-bg text-xs font-black underline">ajustar</button></div>
+      <div class="flex justify-between items-center"><div class="font-black text-2xl text-bg mb-2">${D.config.esconder?'•••':fmtR(ct)}</div><div class="text-bg font-black">${pctCofre.toFixed(0)}%</div></div>
+      <div class="prog-bg h-4" style="background:rgba(11,15,26,.3)"><div class="prog-fill" style="width:${pctCofre}%;background:#0B0F1A;"></div></div>
+      <div class="flex gap-2 mt-3"><button onclick="abrirGuardarCofre()" class="bg-bg text-destaque flex-1 py-2 rounded-xl font-bold text-sm">Guardar</button><button onclick="abrirRetirarCofre()" class="bg-bg text-destaque flex-1 py-2 rounded-xl font-bold text-sm">Retirar</button></div>
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="text-txt2 text-xs mb-2">SAÚDE HOJE</div>
+      <div class="grid grid-cols-3 gap-2 text-center text-sm">
+        <button onclick="adicionarAgua()" class="p-2"><div class="text-xl">💧</div><div>${agua}/8</div></button>
+        <button onclick="abrirSono()" class="p-2"><div class="text-xl">😴</div><div>${D.saude.sono.find(s=>s.data===hojeISO())?.horas+'h'||'—'}</div></button>
+        <button onclick="abrirGerarTreino()" class="p-2"><div class="text-xl">🏋️</div><div>${treinosHoje}</div></button>
+      </div>
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="flex justify-between items-center mb-2"><div class="font-bold">📅 Agenda de Treinos</div><button onclick="abrirAgendaTreinos()" class="text-destaque text-xs">Ver tudo</button></div>
+      ${agHoje?`<div class="text-sm mb-1">🏋️ <b>${agHoje.partes.join(' + ')}</b></div><div class="text-xs text-txt2 mb-2">${agHoje.duracao}min • ${agHoje.horario||'sem horário'}</div><button onclick="gerarTreinoDaAgenda('${agHoje.id}')" class="w-full btn-prim py-2 text-sm">${D.saude.treinoHoje?'Ver treino':'Gerar treino'}</button>`:`<div class="text-txt2 text-sm mb-2">Nenhum treino agendado pra hoje</div><button onclick="abrirAgendaTreinos()" class="w-full border border-borda py-2 rounded-xl text-sm">+ Agendar</button>`}
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="flex justify-between items-center mb-2"><div class="font-bold">💪 Treino de Hoje</div><button onclick="abrirGerarTreino()" class="text-destaque text-xs">${th?'Trocar':'+ Gerar'}</button></div>
+      ${th?`<div class="font-bold text-lg">${th.nome}</div><div class="text-txt2 text-xs mb-2">${th.partes.join(', ')} • ${th.duracao}min</div><div class="prog-bg h-3 mb-2"><div class="prog-fill" style="width:${(th.exercicios.filter(e=>e.feito).length/th.exercicios.length)*100}%"></div></div><div class="text-xs text-txt2 mb-2">${th.exercicios.filter(e=>e.feito).length}/${th.exercicios.length}</div>${th.concluido?'<div class="text-menta font-bold">✅ Concluído! +50 XP</div>':`<button onclick="abrirTreinoAtivo()" class="w-full btn-prim py-2 text-sm">Continuar</button>`}`:`<div class="text-txt2 text-sm mb-2">Não treinou hoje! Bora?</div><button onclick="abrirGerarTreino()" class="w-full btn-prim py-2 text-sm">Gerar Treino 🔥</button>`}
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="flex justify-between items-center mb-2"><div class="font-bold">🍽️ Dieta de Hoje</div><button onclick="abrirDieta()" class="text-destaque text-xs">${dh?'Ver':'+ Gerar'}</button></div>
+      ${dh?`${['cafe','almoco','lanche','janta'].map(k=>dh[k]?`<div class="text-sm py-1 ${dh[k].comido?'riscado':''}">${dh[k].comido?'✅':'•'} ${dh[k].n}</div>`:'').join('')}<div class="text-xs text-txt2 mt-1">${dh.calorias} kcal • ${fmtR(dh.custo)}</div>`:`<div class="text-txt2 text-sm">Gere sua dieta</div>`}
+    </div>
+    ${dfc?`<div class="card p-4 mb-4"><div class="flex justify-between items-center mb-2"><div class="font-bold">🔥 Desafio</div><span class="text-destaque text-xs">Dia ${dfc.dias.filter(d=>d).length+1}/${dfc.duracao}</span></div><div class="text-sm mb-2">${dfc.nome}</div><div class="prog-bg h-2 mb-2"><div class="prog-fill" style="width:${(dfc.dias.filter(d=>d).length/dfc.duracao)*100}%"></div></div>${dfc.dias.filter(d=>d).length<dfc.duracao?`<button onclick="conseguiDesafio()" class="w-full btn-prim py-2 text-sm">✅ Consegui hoje!</button>`:'<div class="text-menta font-bold text-sm">🏆 Completo!</div>'}</div>`:''}
+    ${comprasPend.length?`<div class="card p-4 mb-4"><div class="flex justify-between items-center mb-2"><div class="font-bold">🛒 Compras</div><button onclick="abrirCompras()" class="text-destaque text-xs">Ver</button></div>${comprasPend.map(c=>`<div class="text-sm py-1">• ${c.nome} (${c.qtd}x ${fmtR(c.preco)})</div>`).join('')}<div class="text-xs text-txt2 mt-1">Total: ${fmtR(comprasTotal)}</div></div>`:''}
+    <div class="card p-4 mb-4" style="background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(0,229,160,.15));border-color:rgba(139,92,246,.4);">
+      <div class="text-sm font-bold mb-1">💬 Tá precisando desabafar?</div>
+      <div class="text-xs text-txt2 mb-2">Tô aqui pra ouvir 💚</div>
+      <button onclick="abrirDesabafo()" class="w-full bg-secundario text-white py-2 rounded-xl font-bold text-sm">Desabafar agora</button>
+    </div>
+    <div class="card p-4">
+      <div class="flex justify-between items-center mb-2"><div class="font-bold">🎯 Próximas Metas</div><button onclick="abrirNovaMeta()" class="text-destaque text-xs">+ Nova</button></div>
+      ${D.metas.filter(m=>!m.concluida).slice(0,3).map(m=>`<div class="flex justify-between py-1 text-sm"><span>${m.nome}</span><span class="text-destaque">${Math.min(100,(m.atual/m.total)*100).toFixed(0)}%</span></div>`).join('')||'<div class="text-sm text-txt2">Nenhuma meta</div>'}
+    </div>
+  </div>`;
+}
+
+// ===== ADD =====
+function abrirAdd(){
+  modal(`<h3 class="font-bold text-lg mb-4">O que adicionar?</h3>
+    <div class="space-y-2">
+      <button onclick="abrirAddTransacao('receita')" class="w-full card p-3 text-left">💰 Receita</button>
+      <button onclick="abrirAddTransacao('despesa')" class="w-full card p-3 text-left">💸 Despesa</button>
+      <button onclick="fecharModais();setTimeout(abrirNovaMeta,100)" class="w-full card p-3 text-left">🎯 Meta</button>
+      <button onclick="abrirGuardarCofre()" class="w-full card p-3 text-left">🔒 Cofre</button>
+      <button onclick="abrirNovoHabito()" class="w-full card p-3 text-left">✅ Hábito</button>
+      <button onclick="abrirGerarTreino()" class="w-full card p-3 text-left">💪 Treino</button>
+      <button onclick="abrirAgendaTreinos()" class="w-full card p-3 text-left">📅 Agenda de Treinos</button>
+      <button onclick="abrirDieta()" class="w-full card p-3 text-left">🍽️ Dieta</button>
+    </div>
+    <button onclick="fecharModais()" class="w-full py-3 mt-3 text-txt2">Cancelar</button>`);
+}
+
+// ===== TRANSAÇÕES =====
+function abrirAddTransacao(tipo){
+  const cats=['Alimentação','Transporte','Casa','Lazer','Saúde','Estudos','Trabalho','Outros'];
+  const sugsValor=tipo==='despesa'?[10,20,50,100]:[50,100,500,1000];
+  const sugsDesc=tipo==='despesa'?['Almoço','Mercado','Uber','Café']:['Salário','Freelance','Venda','Presente'];
+  modal(`<h3 class="font-bold text-lg mb-4">${tipo==='receita'?'Receita':'Despesa'}</h3>
+    <label class="text-sm text-txt2">Valor</label><input id="txValor" inputmode="decimal"><div id="errTxValor" class="err"></div>
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${sugsValor.map(v=>`<button onclick="document.getElementById('txValor').value='${v}'" class="chip">R$ ${v}</button>`).join('')}</div>
+    <label class="text-sm text-txt2 mt-3 block">Descrição</label><input id="txDesc">
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${sugsDesc.map(s=>`<button onclick="document.getElementById('txDesc').value='${s}'" class="chip sug">${s}</button>`).join('')}</div>
+    <label class="text-sm text-txt2 mt-3 block">Categoria</label><select id="txCat">${cats.map(c=>`<option>${c}</option>`).join('')}</select>
+    <label class="text-sm text-txt2 mt-3 block">Data</label><input id="txData" type="date" value="${hojeISO()}">
+    <label class="text-sm text-txt2 mt-3 block">Método</label><select id="txMet"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+    <label class="text-sm text-txt2 mt-3 block">Recorrente</label><select id="txRec"><option value="nao">Não</option><option value="sim">Sim</option></select>
+    <button onclick="salvarTransacao('${tipo}')" class="btn-prim w-full py-3 mt-4">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 mt-2 text-txt2">Cancelar</button>`);
+}
+function salvarTransacao(tipo){
+  try{
+    const v=parseFloat(document.getElementById('txValor').value.replace(',','.'));
+    if(isNaN(v)||v<=0){document.getElementById('errTxValor').textContent='Valor inválido';return;}
+    const o={id:uid(),valor:v,desc:document.getElementById('txDesc').value.trim()||'Sem descrição',cat:document.getElementById('txCat').value,data:document.getElementById('txData').value||hojeISO(),met:document.getElementById('txMet').value,rec:document.getElementById('txRec').value};
+    if(tipo==='receita')D.dinheiro.receitas.push(o); else D.dinheiro.despesas.push(o);
+    salvar(); fecharModais(); toast('Salvo!'); irTab(tabAtual==='dinheiro'?'dinheiro':'inicio');
+  }catch(e){ toast('Erro'); }
+}
+function excluirTransacao(tipo,id){
+  if(!confirm('Excluir?'))return;
+  if(tipo==='r')D.dinheiro.receitas=D.dinheiro.receitas.filter(x=>x.id!==id);
+  else D.dinheiro.despesas=D.dinheiro.despesas.filter(x=>x.id!==id);
+  salvar(); irTab('dinheiro');
+}
+
+// ===== DINHEIRO =====
+function renderDinheiro(){
+  const mes=mesAtual();
+  const rec=D.dinheiro.receitas.filter(r=>r.data.startsWith(mes));
+  const des=D.dinheiro.despesas.filter(r=>r.data.startsWith(mes));
+  const tr=rec.reduce((a,r)=>a+(+r.valor||0),0);
+  const td=des.reduce((a,r)=>a+(+r.valor||0),0);
+  const ct=cofreTotal(), cm=cofreMeta();
+  const cats={}; des.forEach(d=>cats[d.cat]=(cats[d.cat]||0)+(+d.valor||0));
+  const movs=[...des.map(x=>({...x,tipo:'-'})),...rec.map(x=>({...x,tipo:'+'}))].sort((a,b)=>b.data.localeCompare(a.data));
+  const dfc=D.dinheiro.desafio;
+  const desejosPend=D.dinheiro.desejos.filter(d=>!d.conquistado);
+  return `<div class="fade">
+    <h1 class="font-black text-2xl mb-4">Dinheiro</h1>
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div class="card p-3"><div class="text-txt2 text-xs">Ganhei</div><div class="text-menta font-black">${fmtR(tr)}</div></div>
+      <div class="card p-3"><div class="text-txt2 text-xs">Gastei</div><div class="text-alerta font-black">${fmtR(td)}</div></div>
+      <div class="card p-3"><div class="text-txt2 text-xs">Sobrou</div><div class="font-black text-destaque">${fmtR(tr-td)}</div></div>
+      <div class="card p-3"><div class="text-txt2 text-xs">Cofre</div><div class="font-black text-destaque">${fmtR(ct)}</div></div>
+    </div>
+    <div class="grid grid-cols-2 gap-2 mb-4">
+      <button onclick="abrirAddTransacao('despesa')" class="btn-prim py-3">+ Gasto</button>
+      <button onclick="abrirAddTransacao('receita')" class="border border-borda py-3 rounded-2xl font-bold">+ Receita</button>
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="font-bold mb-2">🔥 Desafio de Economia</div>
+      ${dfc?`<div class="text-sm mb-1">${dfc.nome}</div><div class="text-txt2 text-xs mb-2">Dia ${dfc.dias.filter(d=>d).length+1}/${dfc.duracao}</div><div class="prog-bg h-2 mb-2"><div class="prog-fill" style="width:${(dfc.dias.filter(d=>d).length/dfc.duracao)*100}%"></div></div><div class="flex gap-1 mb-3">${dfc.dias.map((d,i)=>`<div class="flex-1 aspect-square rounded-lg flex items-center justify-center text-xs ${d?'bg-destaque text-bg font-bold':'bg-bg border border-borda'}">${i+1}</div>`).join('')}</div>${dfc.dias.filter(d=>d).length<dfc.duracao?`<div class="flex gap-2"><button onclick="conseguiDesafio()" class="flex-1 btn-prim py-2 text-sm">✅ Consegui</button><button onclick="falheiDesafio()" class="flex-1 border border-alerta text-alerta py-2 rounded-xl text-sm">😔 Falhei</button></div>`:'<div class="text-menta font-bold text-sm">🏆 Completo!</div>'}`:`
+        <div class="text-txt2 text-sm mb-2">Escolha:</div>
+        <div class="space-y-2">
+          <button onclick="iniciarDesafio('7 dias sem besteira',7)" class="w-full card p-2 text-left text-sm">🍬 7 dias sem besteira</button>
+          <button onclick="iniciarDesafio('7 dias sem delivery',7)" class="w-full card p-2 text-left text-sm">🍔 7 dias sem delivery</button>
+          <button onclick="iniciarDesafio('7 dias sem roupa',7)" class="w-full card p-2 text-left text-sm">👕 7 dias sem roupa</button>
+          <button onclick="iniciarDesafio('30 dias R$ 5/dia',30)" class="w-full card p-2 text-left text-sm">💰 30 dias R$ 5/dia</button>
+          <button onclick="desafioPersonalizado()" class="w-full card p-2 text-left text-sm">✏️ Personalizado</button>
+        </div>`}
+      ${D.dinheiro.desafioHist.length?`<button onclick="abrirHistDesafio()" class="w-full text-xs text-txt2 mt-2">Histórico (${D.dinheiro.desafioHist.length})</button>`:''}
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="flex justify-between items-center mb-2"><div class="font-bold">🎁 Lista de Desejos</div><button onclick="abrirNovoDesejo()" class="text-destaque text-xs">+ Novo</button></div>
+      ${desejosPend.length?desejosPend.slice(0,3).map(d=>`<div class="list-row"><div class="flex-1"><div class="text-sm">${d.emoji||'🎁'} ${d.nome}</div><div class="text-txt2 text-xs">${fmtR(d.atual)} / ${fmtR(d.preco)}</div><div class="prog-bg h-1.5 mt-1"><div class="prog-fill" style="width:${Math.min(100,(d.atual/d.preco)*100)}%"></div></div></div></div>`).join(''):'<div class="text-txt2 text-sm">Nenhum desejo</div>'}
+      <button onclick="abrirDesejos()" class="w-full mt-2 border border-borda py-2 rounded-xl text-sm">Ver tudo</button>
+    </div>
+    <div class="card p-4 mb-4">
+      <div class="flex justify-between items-center mb-2"><div class="font-bold">🛒 Lista de Compras</div><button onclick="abrirCompras()" class="text-destaque text-xs">+ Adicionar</button></div>
+      ${D.dinheiro.compras.length?`<div class="text-xs text-txt2 mb-1">Total: ${fmtR(D.dinheiro.compras.reduce((a,c)=>a+(c.qtd*c.preco),0))}</div>`:'<div class="text-txt2 text-sm">Lista vazia</div>'}
+      <button onclick="abrirCompras()" class="w-full mt-2 border border-borda py-2 rounded-xl text-sm">Ver lista</button>
+    </div>
+    ${Object.keys(cats).length?`<div class="card p-4 mb-4"><div class="font-bold mb-3">🥧 Gastos por Categoria</div>${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="flex justify-between text-sm py-1"><span>${c}</span><span class="text-alerta">${fmtR(v)}</span></div>`).join('')}</div>`:''}
+    <div class="card p-4 mb-4">
+      <div class="font-bold mb-2">📋 Movimentações</div>
+      ${movs.length?movs.slice(0,15).map(x=>`<div class="list-row"><div class="flex-1"><div class="text-sm">${x.desc}</div><div class="text-txt2 text-xs">${dataBR(x.data)} • ${x.cat}</div></div><div class="${x.tipo==='+'?'text-menta':'text-alerta'} font-bold text-sm">${x.tipo}${fmtR(x.valor)}</div><button onclick="excluirTransacao('${x.tipo==='+'?'r':'d'}','${x.id}')" class="ico-btn text-alerta">🗑️</button></div>`).join(''):'<div class="text-txt2 text-sm">Nenhuma</div>'}
+    </div>
+    <div class="card p-4 mb-4 grad-cofre" style="border:none;">
+      <div class="flex justify-between items-center mb-2"><div class="text-bg font-black">🔒 COFRE ${fmtR(cm)}</div><button onclick="abrirAjustarCofre()" class="text-bg text-xs font-black underline">ajustar</button></div>
+      <div class="flex justify-between items-center"><div class="text-2xl font-black text-bg">${fmtR(ct)}</div><div class="text-bg font-black">${Math.min(100,(ct/cm)*100).toFixed(0)}%</div></div>
+      <div class="prog-bg h-3 mb-3 mt-2" style="background:rgba(11,15,26,.3)"><div class="prog-fill" style="width:${Math.min(100,(ct/cm)*100)}%;background:#0B0F1A;"></div></div>
+      <div class="flex gap-2"><button onclick="abrirGuardarCofre()" class="bg-bg text-destaque flex-1 py-2 rounded-xl font-bold text-sm">Guardar</button><button onclick="abrirRetirarCofre()" class="bg-bg text-destaque flex-1 py-2 rounded-xl font-bold text-sm">Retirar</button></div>
+    </div>
+    <button onclick="abrirCalculadora()" class="w-full card p-3 text-left mb-3">🧮 Calculadora</button>
+    <button onclick="abrirOrcamento()" class="w-full card p-3 text-left mb-3">📊 Orçamento</button>
+    <button onclick="abrirContas()" class="w-full card p-3 text-left">📅 Contas a Pagar</button>
+  </div>`;
+}
+
+// ===== DESAFIO =====
+function iniciarDesafio(nome, dur){
+  D.dinheiro.desafio={nome,duracao:dur,dias:Array(dur).fill(false),inicio:hojeISO()};
+  salvar(); toast('Iniciado!'); irTab('dinheiro');
+}
+function desafioPersonalizado(){
+  modal(`<h3 class="font-bold mb-3">Desafio Personalizado</h3>
+    <input id="dpNome" placeholder="Nome"><input id="dpDias" type="number" inputmode="numeric" value="7" class="mt-2">
+    <button onclick="salvarDesafioPersonalizado()" class="btn-prim w-full py-3 mt-3">Iniciar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarDesafioPersonalizado(){
+  const n=document.getElementById('dpNome').value.trim();
+  const d=parseInt(document.getElementById('dpDias').value)||7;
+  if(!n){toast('Nome obrigatório');return;}
+  iniciarDesafio(n,d);
+}
+function conseguiDesafio(){
+  const dfc=D.dinheiro.desafio; if(!dfc)return;
+  const idx=dfc.dias.indexOf(false);
+  if(idx===-1)return;
+  dfc.dias[idx]=true; ganharXP(20); salvar();
+  if(dfc.dias.every(d=>d)){
+    ganharXP(200); confete();
+    const valor=dfc.duracao*5;
+    D.dinheiro.desafioHist.push({nome:dfc.nome,data:hojeISO(),completo:true});
+    D.dinheiro.desafio=null; salvar();
+    modal(`<h3 class="font-bold text-xl mb-2">🏆 MESTRE DA ECONOMIA!</h3><p class="text-txt2 text-sm mb-3">Economizou R$ ${valor}!</p><button onclick="fecharModais();abrirGuardarCofre()" class="btn-prim w-full py-3 mb-2">Mandar pro Cofre</button><button onclick="fecharModais();irTab('dinheiro')" class="w-full py-2 text-txt2">Fechar</button>`);
+  } else { toast('+20 XP!'); irTab('dinheiro'); }
+}
+function falheiDesafio(){
+  const dfc=D.dinheiro.desafio; if(!dfc)return;
+  if(!confirm('Zerar streak?'))return;
+  dfc.dias=Array(dfc.duracao).fill(false);
+  D.dinheiro.desafioHist.push({nome:dfc.nome,data:hojeISO(),completo:false});
+  salvar(); toast('Streak zerado'); irTab('dinheiro');
+}
+function abrirHistDesafio(){
+  modal(`<h3 class="font-bold mb-3">Histórico</h3>
+    ${D.dinheiro.desafioHist.map(h=>`<div class="list-row"><div class="flex-1 text-sm">${h.nome}</div><div class="${h.completo?'text-menta':'text-alerta'} text-xs">${h.completo?'✓':'✗'}</div><div class="text-txt2 text-xs">${dataBR(h.data)}</div></div>`).join('')}
+    <button onclick="fecharModais()" class="btn-prim w-full py-3 mt-3">Fechar</button>`);
+}
+
+// ===== DESEJOS =====
+function abrirNovoDesejo(){
+  modal(`<h3 class="font-bold mb-3">Novo Desejo</h3>
+    <input id="deNome" placeholder="O que quer comprar?">
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${['👟','📱','🎮','💻','🚗','🏠'].map(e=>`<button onclick="document.getElementById('deEmoji').value='${e}'" class="chip">${e}</button>`).join('')}</div>
+    <input id="deEmoji" placeholder="Emoji" maxlength="4" class="mt-2">
+    <input id="dePreco" inputmode="decimal" placeholder="Preço total" class="mt-2">
+    <input id="deAtual" inputmode="decimal" placeholder="Já tem" value="0" class="mt-2">
+    <select id="dePrio" class="mt-2"><option>Preciso</option><option>Quero muito</option><option>Posso esperar</option></select>
+    <input id="deLink" placeholder="Link (opcional)" class="mt-2">
+    <button onclick="salvarDesejo()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarDesejo(){
+  const n=document.getElementById('deNome').value.trim();
+  const p=parseFloat(document.getElementById('dePreco').value.replace(',','.'));
+  if(!n||isNaN(p)||p<=0){toast('Preencha nome e preço');return;}
+  D.dinheiro.desejos.push({id:uid(),nome:n,emoji:document.getElementById('deEmoji').value||'🎁',preco:p,atual:parseFloat(document.getElementById('deAtual').value.replace(',','.'))||0,prio:document.getElementById('dePrio').value,link:document.getElementById('deLink').value,conquistado:false});
+  salvar(); fecharModais(); toast('Criado!'); irTab('dinheiro');
+}
+function abrirDesejos(){
+  const pend=D.dinheiro.desejos.filter(d=>!d.conquistado);
+  const conc=D.dinheiro.desejos.filter(d=>d.conquistado);
+  modal(`<h3 class="font-bold mb-3">🎁 Desejos</h3>
+    ${pend.length?pend.map(d=>`<div class="card p-3 mb-2"><div class="flex justify-between mb-1"><div class="font-bold">${d.emoji} ${d.nome}</div><div class="text-destaque text-xs">${d.prio}</div></div><div class="text-txt2 text-xs mb-1">${fmtR(d.atual)} / ${fmtR(d.preco)} • faltam ${fmtR(d.preco-d.atual)}</div><div class="prog-bg h-2 mb-2"><div class="prog-fill" style="width:${Math.min(100,(d.atual/d.preco)*100)}%"></div></div><div class="flex gap-1"><button onclick="guardarDesejo('${d.id}')" class="flex-1 bg-secundario text-white py-1.5 rounded-lg text-xs">+ Guardar</button><button onclick="comprarDesejo('${d.id}')" class="flex-1 bg-menta text-bg py-1.5 rounded-lg text-xs font-bold">Consegui ✅</button><button onclick="excluirDesejo('${d.id}')" class="ico-btn text-alerta">🗑️</button></div></div>`).join(''):'<div class="text-txt2 text-sm mb-3">Nenhum</div>'}
+    ${conc.length?`<div class="text-txt2 text-xs mt-3 mb-1">CONQUISTADOS:</div>${conc.map(d=>`<div class="text-sm py-1 riscado">${d.emoji} ${d.nome}</div>`).join('')}`:''}
+    <button onclick="fecharModais();abrirNovoDesejo()" class="btn-prim w-full py-2 mt-3">+ Novo</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Fechar</button>`);
+}
+function guardarDesejo(id){
+  modal(`<h3 class="font-bold mb-3">Guardar</h3>
+    <input id="gdV" inputmode="decimal" placeholder="Valor">
+    <button onclick="confirmarGuardarDesejo('${id}')" class="btn-prim w-full py-3 mt-3">Guardar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function confirmarGuardarDesejo(id){
+  const d=D.dinheiro.desejos.find(x=>x.id===id); if(!d)return;
+  const v=parseFloat(document.getElementById('gdV').value.replace(',','.'));
+  if(isNaN(v)||v<=0){toast('Valor inválido');return;}
+  d.atual=Math.min(d.preco,d.atual+v); salvar(); fecharModais(); toast('Guardado!'); abrirDesejos();
+}
+function comprarDesejo(id){
+  const d=D.dinheiro.desejos.find(x=>x.id===id); if(!d)return;
+  d.conquistado=true; d.atual=d.preco; ganharXP(100); salvar(); confete(); toast('+100 XP!'); abrirDesejos();
+}
+function excluirDesejo(id){
+  D.dinheiro.desejos=D.dinheiro.desejos.filter(x=>x.id!==id); salvar(); abrirDesejos();
+}
+
+// ===== COMPRAS =====
+function abrirCompras(){
+  const total=D.dinheiro.compras.reduce((a,c)=>a+(c.qtd*c.preco),0);
+  const comprado=D.dinheiro.compras.filter(c=>c.comprado).reduce((a,c)=>a+(c.qtd*c.preco),0);
+  const falta=total-comprado;
+  const orc=D.dinheiro.comprasOrcamento||0;
+  const passou=orc>0&&total>orc;
+  modal(`<h3 class="font-bold mb-2">🛒 Compras</h3>
+    ${passou?`<div class="bg-alerta/20 border border-alerta rounded-lg p-2 mb-2 text-xs text-alerta">⚠️ Passou ${fmtR(total-orc)} do orçamento</div>`:''}
+    <div class="text-xs text-txt2 mb-2">Total: ${fmtR(total)} • Comprado: ${fmtR(comprado)} • Falta: ${fmtR(falta)}</div>
+    <div class="prog-bg h-2 mb-3"><div class="prog-fill" style="width:${total?comprado/total*100:0}%"></div></div>
+    ${D.dinheiro.compras.map(c=>`<div class="list-row"><button onclick="toggleCompra('${c.id}')" class="chk ${c.comprado?'on':''}">${c.comprado?'✓':''}</button><div class="flex-1"><div class="text-sm ${c.comprado?'riscado':''}">${c.nome}</div><div class="text-txt2 text-xs">${c.qtd}x ${fmtR(c.preco)} = ${fmtR(c.qtd*c.preco)} • ${c.cat}</div></div><button onclick="excluirCompra('${c.id}')" class="ico-btn text-alerta">🗑️</button></div>`).join('')||'<div class="text-txt2 text-sm mb-2">Vazia</div>'}
+    <input id="cmpNome" placeholder="Item" class="mt-2">
+    <div class="grid grid-cols-2 gap-2 mt-2"><input id="cmpQtd" type="number" placeholder="Qtd" value="1"><input id="cmpPreco" inputmode="decimal" placeholder="Preço"></div>
+    <div class="grid grid-cols-2 gap-2 mt-2"><select id="cmpCat"><option>Mercado</option><option>Limpeza</option><option>Higiene</option><option>Casa</option><option>Outros</option></select><input id="cmpOrc" inputmode="decimal" placeholder="Orçamento" value="${orc||''}"></div>
+    <button onclick="addCompra()" class="btn-prim w-full py-2 mt-2">+ Adicionar</button>
+    <div class="grid grid-cols-2 gap-2 mt-2"><button onclick="limparComprados()" class="border border-borda py-2 rounded-lg text-xs">🧹 Limpar</button><button onclick="enviarLista()" class="border border-borda py-2 rounded-lg text-xs">📤 Enviar</button></div>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-3">Fechar</button>`);
+}
+function addCompra(){
+  const n=document.getElementById('cmpNome').value.trim();
+  const q=parseInt(document.getElementById('cmpQtd').value)||1;
+  const p=parseFloat(document.getElementById('cmpPreco').value.replace(',','.'));
+  if(!n||isNaN(p)||p<=0){toast('Preencha');return;}
+  D.dinheiro.comprasOrcamento=parseFloat(document.getElementById('cmpOrc').value.replace(',','.'))||0;
+  D.dinheiro.compras.push({id:uid(),nome:n,qtd:q,preco:p,cat:document.getElementById('cmpCat').value,comprado:false});
+  salvar(); abrirCompras();
+}
+function toggleCompra(id){ const c=D.dinheiro.compras.find(x=>x.id===id); if(!c)return; c.comprado=!c.comprado; salvar(); abrirCompras(); }
+function excluirCompra(id){ D.dinheiro.compras=D.dinheiro.compras.filter(x=>x.id!==id); salvar(); abrirCompras(); }
+function limparComprados(){ D.dinheiro.compras=D.dinheiro.compras.filter(c=>!c.comprado); salvar(); abrirCompras(); }
+function enviarLista(){ const t=D.dinheiro.compras.map(c=>`${c.comprado?'✅':'⬜'} ${c.qtd}x ${c.nome} - ${fmtR(c.qtd*c.preco)}`).join('\n'); try{ navigator.clipboard.writeText(t); toast('Copiado!'); }catch(e){ toast('Lista pronta'); } }
+
+// ===== COFRE =====
+function abrirAjustarCofre(){
+  modal(`<h3 class="font-bold mb-3">Ajustar Meta</h3>
+    <input id="ajMeta" inputmode="decimal" value="${cofreMeta()}">
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${[1000,5000,10000,15000,20000,50000].map(v=>`<button onclick="document.getElementById('ajMeta').value='${v}'" class="chip">${fmtR(v)}</button>`).join('')}</div>
+    <div id="errAj" class="err"></div>
+    <button onclick="salvarAjusteCofre()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarAjusteCofre(){
+  const v=parseFloat(document.getElementById('ajMeta').value.replace(',','.'));
+  if(isNaN(v)||v<=0){document.getElementById('errAj').textContent='Valor inválido';return;}
+  D.cofre.meta=v; salvar(); fecharModais(); toast('Meta atualizada'); irTab(tabAtual);
+}
+function abrirGuardarCofre(){
+  modal(`<h3 class="font-bold mb-3">Guardar no Cofre</h3>
+    <p class="text-txt2 text-sm mb-2">Meta: ${fmtR(cofreMeta())} • Atual: ${fmtR(cofreTotal())}</p>
+    <input id="cofValor" inputmode="decimal" placeholder="Valor"><div id="errCof" class="err"></div>
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${[50,100,200,500,1000].map(v=>`<button onclick="document.getElementById('cofValor').value='${v}'" class="chip">R$ ${v}</button>`).join('')}</div>
+    <select id="cofOrigem" class="mt-2"><option>Salário</option><option>Extra</option><option>Venda</option></select>
+    <button onclick="guardarCofre()" class="btn-prim w-full py-3 mt-3">Guardar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function guardarCofre(){
+  const v=parseFloat(document.getElementById('cofValor').value.replace(',','.'));
+  if(isNaN(v)||v<=0){document.getElementById('errCof').textContent='Valor inválido';return;}
+  const t=cofreTotal(), cm=cofreMeta();
+  if(t+v>cm){ toast('Cofre não pode passar de '+fmtR(cm)); }
+  D.cofre.depositos.push({id:uid(),valor:v,origem:document.getElementById('cofOrigem').value,data:hojeISO()});
+  const novo=t+v; salvar(); fecharModais(); toast('Guardado!');
+  const pa=(t/cm)*100, pn=(novo/cm)*100;
+  [25,50,75,100].forEach(m=>{ if(pa<m && pn>=m) confete(); });
+  irTab(tabAtual==='dinheiro'?'dinheiro':'inicio');
+}
+function abrirRetirarCofre(){
+  modal(`<h3 class="font-bold mb-3">Retirar</h3>
+    <input id="retPin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN"><div id="errRet" class="err"></div>
+    <input id="retMotivo" placeholder="Motivo" class="mt-2">
+    <input id="retValor" inputmode="decimal" placeholder="Valor" class="mt-2">
+    <button onclick="retirarCofre()" class="btn-prim w-full py-3 mt-3">Confirmar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function retirarCofre(){
+  if(D.pin && document.getElementById('retPin').value!==D.pin){document.getElementById('errRet').textContent='PIN incorreto';return;}
+  const v=parseFloat(document.getElementById('retValor').value.replace(',','.'));
+  const t=cofreTotal();
+  if(isNaN(v)||v<=0||v>t){document.getElementById('errRet').textContent='Valor inválido';return;}
+  D.cofre.depositos.push({id:uid(),valor:-v,origem:'Retirada: '+document.getElementById('retMotivo').value,data:hojeISO()});
+  salvar(); fecharModais(); toast('Retirado!'); irTab('dinheiro');
+}
+function abrirCalculadora(){
+  modal(`<h3 class="font-bold mb-3">Calculadora</h3>
+    <input id="calcDia" inputmode="decimal" oninput="calcularEconomia()" value="10" placeholder="R$/dia">
+    <input id="calcMes" inputmode="numeric" value="12" oninput="calcularEconomia()" class="mt-2" placeholder="Meses">
+    <div id="calcResult" class="mt-4 text-lg font-bold text-destaque"></div>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-3">Fechar</button>`);
+  setTimeout(calcularEconomia,50);
+}
+function calcularEconomia(){
+  const d=parseFloat((document.getElementById('calcDia').value||'0').replace(',','.'))||0;
+  const m=parseInt(document.getElementById('calcMes').value)||0;
+  document.getElementById('calcResult').textContent='Você terá '+fmtR(d*30*m);
+}
+function abrirOrcamento(){
+  const cats=['Alimentação','Transporte','Casa','Lazer','Saúde','Estudos','Trabalho','Outros'];
+  modal(`<h3 class="font-bold mb-3">Orçamento</h3>
+    ${cats.map(c=>{const lim=D.dinheiro.orcamentos[c]||0;const gasto=D.dinheiro.despesas.filter(d=>d.data.startsWith(mesAtual())&&d.cat===c).reduce((a,d)=>a+(+d.valor||0),0);const pct=lim>0?Math.min(100,(gasto/lim)*100):0;
+      return `<div class="mb-2"><div class="flex justify-between text-sm"><span>${c}</span><span class="${pct>80?'text-alerta':'text-txt2'}">${fmtR(gasto)}/${lim?fmtR(lim):'—'}</span></div>${lim?`<div class="prog-bg h-2 mt-1"><div class="prog-fill ${pct>80?'red':''}" style="width:${pct}%"></div></div>`:''}<input type="number" inputmode="decimal" placeholder="Limite" value="${lim||''}" onchange="setOrcamento('${c}',this.value)" class="mt-1 text-xs"></div>`;}).join('')}
+    <button onclick="fecharModais()" class="btn-prim w-full py-3 mt-3">Fechar</button>`);
+}
+function setOrcamento(cat,v){ D.dinheiro.orcamentos[cat]=parseFloat(v)||0; salvar(); }
+function abrirContas(){
+  modal(`<h3 class="font-bold mb-3">Contas a Pagar</h3>
+    ${D.dinheiro.contas.map(c=>{const dias=Math.ceil((new Date(c.venc)-new Date())/86400000);return `<div class="list-row"><div class="flex-1"><div class="text-sm">${c.nome}</div><div class="text-txt2 text-xs">${fmtR(c.valor)} • ${dataBR(c.venc)} ${dias<=3&&dias>=0&&!c.pago?'⚠️':''}</div></div><button onclick="marcarPago('${c.id}')" class="ico-btn ${c.pago?'text-menta':''}">${c.pago?'✓':'○'}</button><button onclick="excluirConta('${c.id}')" class="ico-btn text-alerta">🗑️</button></div>`;}).join('')||'<div class="text-txt2 text-sm">Nenhuma</div>'}
+    <input id="cNome" placeholder="Nome" class="mt-2"><input id="cValor" inputmode="decimal" placeholder="Valor" class="mt-2"><input id="cVenc" type="date" class="mt-2">
+    <button onclick="addConta()" class="btn-prim w-full py-2 mt-2">+ Adicionar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Fechar</button>`);
+}
+function addConta(){
+  const nome=document.getElementById('cNome').value.trim();
+  const v=parseFloat(document.getElementById('cValor').value.replace(',','.'));
+  const venc=document.getElementById('cVenc').value;
+  if(!nome||isNaN(v)||v<=0||!venc){toast('Preencha tudo');return;}
+  D.dinheiro.contas.push({id:uid(),nome,valor:v,venc,pago:false}); salvar(); abrirContas();
+}
+function marcarPago(id){ const c=D.dinheiro.contas.find(x=>x.id===id); if(c){c.pago=!c.pago;salvar();abrirContas();} }
+function excluirConta(id){ D.dinheiro.contas=D.dinheiro.contas.filter(c=>c.id!==id); salvar(); abrirContas(); }
+
+// ===== METAS =====
+function renderMetas(){
+  return `<div class="fade">
+    <div class="flex justify-between items-center mb-4"><h1 class="font-black text-2xl">Metas</h1><button onclick="abrirNovaMeta()" class="btn-prim px-4 py-2 text-sm">+ Nova</button></div>
+    <div class="flex gap-2 mb-4 scroll-x">${['Todas','Andamento','Concluídas','Atrasadas'].map(f=>`<button onclick="filtrarMetas('${f}')" class="chip ${(temp.filtroMeta||'Todas')===f?'active':''}">${f}</button>`).join('')}</div>
+    <div>${renderListaMetas()}</div>
+  </div>`;
+}
+function filtrarMetas(f){ temp.filtroMeta=f; irTab('metas'); }
+function renderListaMetas(){
+  const f=temp.filtroMeta||'Todas';
+  let l=D.metas;
+  if(f==='Andamento')l=l.filter(m=>!m.concluida&&(!m.data||m.data>=hojeISO()));
+  if(f==='Concluídas')l=l.filter(m=>m.concluida);
+  if(f==='Atrasadas')l=l.filter(m=>!m.concluida&&m.data&&m.data<hojeISO());
+  if(!l.length)return '<div class="text-txt2 text-center py-8">Nenhuma meta.</div>';
+  return l.map(m=>{const pct=Math.min(100,(m.atual/m.total)*100);const falta=m.total-m.atual;let estim='';
+    if(m.mensal>0&&falta>0){const meses=Math.ceil(falta/m.mensal);const d=new Date();d.setMonth(d.getMonth()+meses);estim=`Com ${fmtR(m.mensal)}/mês → ${meses} meses (${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})})`;}
+    return `<div class="card p-4 mb-3"><div class="flex justify-between mb-2"><div class="font-bold">${m.nome}</div><div class="text-destaque font-bold">${pct.toFixed(0)}%</div></div><div class="text-txt2 text-xs mb-2">${m.cat} • ${fmtR(m.atual)} / ${fmtR(m.total)}</div><div class="prog-bg h-2 mb-2"><div class="prog-fill ${pct>100?'red':''}" style="width:${pct}%"></div></div>${estim?`<div class="text-xs text-menta mb-2">📊 ${estim}</div>`:''}<div class="flex gap-2 mt-2">${!m.concluida?`<button onclick="addValorMeta('${m.id}')" class="flex-1 bg-secundario text-white font-bold py-2 rounded-xl text-sm">+ Guardar</button>`:''}${!m.concluida?`<button onclick="concluirMeta('${m.id}')" class="flex-1 bg-menta text-bg font-bold py-2 rounded-xl text-sm">✓</button>`:''}<button onclick="editarMeta('${m.id}')" class="ico-btn">✏️</button><button onclick="excluirMeta('${m.id}')" class="ico-btn text-alerta">🗑️</button></div></div>`;
+  }).join('');
+}
+function abrirNovaMeta(){
+  const cats=['Dinheiro','Saúde','Carreira','Estudos','Viagem','Casa','Moto/Carro','Negócio'];
+  const sugs=['Viagem','Carro','Reserva','Curso','Notebook','Moto'];
+  modal(`<h3 class="font-bold mb-4">Nova Meta</h3>
+    <input id="mNome" placeholder="Nome"><div class="flex gap-2 mt-2 scroll-x pb-1">${sugs.map(s=>`<button onclick="document.getElementById('mNome').value='${s}'" class="chip sug">${s}</button>`).join('')}</div>
+    <select id="mCat" class="mt-2">${cats.map(c=>`<option>${c}</option>`).join('')}</select>
+    <input id="mTotal" inputmode="decimal" placeholder="Valor total" class="mt-2">
+    <input id="mMensal" inputmode="decimal" placeholder="Mensal" class="mt-2">
+    <input id="mData" type="date" class="mt-2">
+    <textarea id="mDesc" rows="2" placeholder="Descrição" class="mt-2"></textarea>
+    <button onclick="salvarMeta()" class="btn-prim w-full py-3 mt-4">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 mt-2 text-txt2">Cancelar</button>`);
+}
+function salvarMeta(){
+  try{
+    const nome=document.getElementById('mNome').value.trim();
+    const total=parseFloat(document.getElementById('mTotal').value.replace(',','.'));
+    if(!nome||isNaN(total)||total<=0){toast('Preencha');return;}
+    D.metas.push({id:uid(),nome,cat:document.getElementById('mCat').value,total,atual:0,mensal:parseFloat(document.getElementById('mMensal').value.replace(',','.'))||0,data:document.getElementById('mData').value,desc:document.getElementById('mDesc').value,concluida:false});
+    salvar(); fecharModais(); toast('Criada!'); irTab('metas');
+  }catch(e){ toast('Erro'); }
+}
+function addValorMeta(id){
+  modal(`<h3 class="font-bold mb-3">Guardar</h3>
+    <input id="addV" inputmode="decimal" placeholder="Valor">
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${[50,100,200,500].map(v=>`<button onclick="document.getElementById('addV').value='${v}'" class="chip">R$ ${v}</button>`).join('')}</div>
+    <button onclick="confirmarAddValor('${id}')" class="btn-prim w-full py-3 mt-3">Guardar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function confirmarAddValor(id){
+  const m=D.metas.find(x=>x.id===id); if(!m)return;
+  const v=parseFloat(document.getElementById('addV').value.replace(',','.'));
+  if(isNaN(v)||v<=0){toast('Valor inválido');return;}
+  m.atual=Math.min(m.total,m.atual+v); salvar(); fecharModais(); toast('Adicionado!');
+  if(m.atual>=m.total)concluirMeta(id); else irTab('metas');
+}
+function concluirMeta(id){
+  const m=D.metas.find(x=>x.id===id); if(!m)return;
+  m.concluida=true; m.atual=m.total; ganharXP(100); salvar(); confete(); toast('+100 XP!'); irTab('metas');
+}
+function editarMeta(id){
+  const m=D.metas.find(x=>x.id===id); if(!m)return;
+  modal(`<h3 class="font-bold mb-3">Editar</h3>
+    <input id="eNome" value="${m.nome}"><input id="eTotal" value="${m.total}" class="mt-2"><input id="eAtual" value="${m.atual}" class="mt-2">
+    <button onclick="salvarEdicaoMeta('${id}')" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarEdicaoMeta(id){
+  const m=D.metas.find(x=>x.id===id); if(!m)return;
+  m.nome=document.getElementById('eNome').value;
+  m.total=parseFloat(document.getElementById('eTotal').value)||m.total;
+  m.atual=parseFloat(document.getElementById('eAtual').value)||0;
+  salvar(); fecharModais(); irTab('metas');
+}
+function excluirMeta(id){ if(!confirm('Excluir?'))return; D.metas=D.metas.filter(m=>m.id!==id); salvar(); irTab('metas'); }
+
+// ===== SAÚDE =====
+function adicionarAgua(){
+  if(D.saude.aguaData!==hojeISO()){D.saude.agua=0;D.saude.aguaData=hojeISO();}
+  if(D.saude.agua<8){D.saude.agua++;salvar();toast('💧 +1 copo');}
+  else toast('Meta atingida!');
+  irTab(tabAtual);
+}
+
+// ===== TREINO =====
+const TREINO_DB={
+  'Peito':[{n:'Supino Reto',eq:'Barra',g:'Peito',d:'Deite, barra na linha do peito, empurre.',anim:'💪',yt:'supino+reto+como+fazer'},{n:'Supino Halteres',eq:'Halteres',g:'Peito',d:'Deite, halteres ao lado, empurre.',anim:'💪',yt:'supino+com+halteres+como+fazer'},{n:'Crucifixo',eq:'Halteres',g:'Peito',d:'Deite, braços abertos, junte.',anim:'💪',yt:'crucifixo+como+fazer'},{n:'Flexão',eq:'Peso do Corpo',g:'Peito',d:'Apoie mãos, desça e suba.',anim:'🫸',yt:'flexão+como+fazer'},{n:'Supino Máquina',eq:'Máquina',g:'Peito',d:'Sente, empurre alças.',anim:'💪',yt:'supino+máquina+como+fazer'}],
+  'Costas':[{n:'Puxada Frontal',eq:'Polia',g:'Costas',d:'Puxe a barra até o peito.',anim:'🔙',yt:'puxada+frontal+como+fazer'},{n:'Remada Curvada',eq:'Barra',g:'Costas',d:'Curve tronco, puxe a barra.',anim:'🔙',yt:'remada+curvada+como+fazer'},{n:'Remada Halteres',eq:'Halteres',g:'Costas',d:'Apoie joelho, puxe halter.',anim:'🔙',yt:'remada+com+halteres+como+fazer'},{n:'Barra Fixa',eq:'Peso do Corpo',g:'Costas',d:'Puxe corpo pra cima.',anim:'🔙',yt:'barra+fixa+como+fazer'}],
+  'Ombro':[{n:'Desenvolvimento Halteres',eq:'Halteres',g:'Ombro',d:'Empurre halteres pra cima.',anim:'🤸',yt:'desenvolvimento+ombro+halteres'},{n:'Elevação Lateral',eq:'Halteres',g:'Ombro',d:'Suba braços até ombro.',anim:'🤸',yt:'elevação+lateral+como+fazer'},{n:'Desenvolvimento Máquina',eq:'Máquina',g:'Ombro',d:'Empurre alças.',anim:'🤸',yt:'desenvolvimento+máquina+ombro'}],
+  'Braço':[{n:'Rosca Direta',eq:'Barra',g:'Braço',d:'Suba a barra curvando cotovelo.',anim:'💪',yt:'rosca+direta+como+fazer'},{n:'Rosca Alternada',eq:'Halteres',g:'Braço',d:'Suba um halter de cada vez.',anim:'💪',yt:'rosca+alternada+como+fazer'},{n:'Tríceps Testa',eq:'Barra',g:'Braço',d:'Desça barra na testa.',anim:'💪',yt:'tríceps+testa+como+fazer'},{n:'Tríceps Corda',eq:'Polia',g:'Braço',d:'Puxe a corda pra baixo.',anim:'💪',yt:'tríceps+corda+como+fazer'}],
+  'Perna':[{n:'Agachamento Livre',eq:'Barra',g:'Perna',d:'Barra nas costas, agache.',anim:'🦵',yt:'agachamento+livre+como+fazer'},{n:'Agachamento Halteres',eq:'Halteres',g:'Perna',d:'Halteres ao lado, agache.',anim:'🦵',yt:'agachamento+com+halteres+como+fazer'},{n:'Leg Press',eq:'Máquina',g:'Perna',d:'Empurre plataforma.',anim:'🦵',yt:'leg+press+como+fazer'},{n:'Cadeira Extensora',eq:'Máquina',g:'Perna',d:'Estenda pernas.',anim:'🦵',yt:'cadeira+extensora+como+fazer'},{n:'Afundo',eq:'Halteres',g:'Perna',d:'Passo a frente, desça.',anim:'🦵',yt:'afundo+como+fazer'},{n:'Agachamento',eq:'Peso do Corpo',g:'Perna',d:'Agache com peso do corpo.',anim:'🦵',yt:'agachamento+peso+corporal'}],
+  'Glúteo':[{n:'Elevação Pélvica',eq:'Barra',g:'Glúteo',d:'Suba o quadril.',anim:'🍑',yt:'elevação+pélvica+como+fazer'},{n:'Hip Thrust',eq:'Máquina',g:'Glúteo',d:'Empurre quadril.',anim:'🍑',yt:'hip+thrust+como+fazer'},{n:'Coice',eq:'Elástico',g:'Glúteo',d:'Chute a perna pra trás.',anim:'🍑',yt:'coice+glúteo+como+fazer'}],
+  'Panturrilha':[{n:'Panturrilha em Pé',eq:'Máquina',g:'Panturrilha',d:'Suba na ponta dos pés.',anim:'🦶',yt:'panturrilha+em+pé+como+fazer'},{n:'Panturrilha Livre',eq:'Peso do Corpo',g:'Panturrilha',d:'Suba na ponta do pé.',anim:'🦶',yt:'panturrilha+livre+como+fazer'}],
+  'Abdômen':[{n:'Prancha',eq:'Peso do Corpo',g:'Abdômen',d:'Apoie antebraços, segure.',anim:'🧘',yt:'prancha+como+fazer'},{n:'Abdominal Crunch',eq:'Peso do Corpo',g:'Abdômen',d:'Suba o tronco.',anim:'🧘',yt:'abdominal+crunch+como+fazer'},{n:'Elevação de Pernas',eq:'Peso do Corpo',g:'Abdômen',d:'Suba pernas retas.',anim:'🧘',yt:'elevação+de+pernas+abdômen'}],
+  'Cardio':[{n:'Corrida',eq:'Esteira',g:'Cardio',d:'Corra na esteira.',anim:'🏃',yt:'corrida+esteira+iniciante'},{n:'Bike',eq:'Esteira',g:'Cardio',d:'Pedale na bike.',anim:'🚴',yt:'bike+ergométrica+como+usar'},{n:'Burpee',eq:'Peso do Corpo',g:'Cardio',d:'Agache, prancha, salte.',anim:'🏃',yt:'burpee+como+fazer'}],
+  'Full Body':[{n:'Burpee',eq:'Peso do Corpo',g:'Full Body',d:'Agache, prancha, salte.',anim:'🏃',yt:'burpee+como+fazer'},{n:'Flexão',eq:'Peso do Corpo',g:'Full Body',d:'Desça e suba.',anim:'🫸',yt:'flexão+como+fazer'},{n:'Agachamento',eq:'Peso do Corpo',g:'Full Body',d:'Agache reto.',anim:'🦵',yt:'agachamento+peso+corporal'},{n:'Prancha',eq:'Peso do Corpo',g:'Full Body',d:'Segure reto.',anim:'🧘',yt:'prancha+como+fazer'}]
+};
+
+// ===== FUNÇÃO NOVA: personalizar parte do corpo =====
+function normalizarParte(txt){
+  const t=(txt||'').toLowerCase().trim();
+  const mapa={
+    'peito':'Peito','peitoral':'Peito','peitorais':'Peito',
+    'costas':'Costas','dorsal':'Costas','dorsais':'Costas','lombar':'Costas',
+    'ombro':'Ombro','ombros':'Ombro','deltoide':'Ombro','deltoides':'Ombro',
+    'braço':'Braço','braços':'Braço','biceps':'Braço','bíceps':'Braço','triceps':'Braço','tríceps':'Braço','antebraço':'Braço','antebraços':'Braço',
+    'perna':'Perna','pernas':'Perna','quadriceps':'Perna','quadríceps':'Perna','coxa':'Perna','coxas':'Perna','posterior':'Perna',
+    'gluteo':'Glúteo','glúteo':'Glúteo','gluteos':'Glúteo','glúteos':'Glúteo','bumbum':'Glúteo',
+    'panturrilha':'Panturrilha','panturrilhas':'Panturrilha','gemeos':'Panturrilha','gêmeos':'Panturrilha',
+    'abdomen':'Abdômen','abdômen':'Abdômen','abdominal':'Abdômen','abdominais':'Abdômen','core':'Abdômen','barriga':'Abdômen',
+    'cardio':'Cardio','aerobico':'Cardio','aeróbico':'Cardio','corrida':'Cardio',
+    'full body':'Full Body','corpo todo':'Full Body','corpo inteiro':'Full Body','tudo':'Full Body'
+  };
+  if(mapa[t]) return mapa[t];
+  // tenta match parcial
+  for(const k in mapa){ if(t.includes(k)) return mapa[k]; }
+  return null;
+}
+function parteExiste(parte){ return Object.keys(TREINO_DB).includes(parte); }
+function adicionarParteCustomizada(parte){
+  // Cria um exercício genérico pra parte se ela não existir no banco
+  if(parteExiste(parte)) return;
+  const mapaGenerico={
+    'Bíceps':{eq:'Halteres',anim:'💪',yt:'bíceps+como+fazer'},
+    'Tríceps':{eq:'Polia',anim:'💪',yt:'tríceps+como+fazer'},
+    'Antebraço':{eq:'Halteres',anim:'🤚',yt:'antebraço+como+fazer'},
+    'Lombar':{eq:'Peso do Corpo',anim:'🔙',yt:'lombar+como+fazer'},
+    'Posterior':{eq:'Máquina',anim:'🦵',yt:'posterior+coxa+como+fazer'},
+    'Trapézio':{eq:'Halteres',anim:'🤷',yt:'trapézio+como+fazer'},
+    'Peitoral':{eq:'Barra',anim:'💪',yt:'peitoral+como+fazer'}
+  };
+  const g=mapaGenerico[parte]||{eq:'Peso do Corpo',anim:'💪',yt:encodeURIComponent(parte+'+como+fazer')};
+  TREINO_DB[parte]=[{n:'Exercício de '+parte,eq:g.eq,g:parte,d:'Movimento para '+parte+'.',anim:g.anim,yt:g.yt}];
+}
+
+function abrirGerarTreino(){
+  const partesFixas=['Peito','Costas','Ombro','Braço','Perna','Glúteo','Panturrilha','Abdômen','Cardio','Full Body'];
+  const eqs=['Halteres','Barra','Máquina','Polia','Banco','Esteira','Elástico','Peso do Corpo','Kettlebell','Anilha','Smith'];
+  temp.selPartes=temp.selPartes||[];
+  temp.selEq=D.saude.equipamentos.length?D.saude.equipamentos:['Peso do Corpo'];
+  const custom=temp.selPartes.filter(p=>!partesFixas.includes(p));
+  modal(`<h3 class="font-bold text-lg mb-3">💪 Gerar Treino</h3>
+    <div class="text-sm text-txt2 mb-1">Partes do corpo</div>
+    <div class="flex flex-wrap gap-1 mb-2">${partesFixas.map(p=>`<button onclick="toggleParte('${p}')" class="chip ${temp.selPartes.includes(p)?'active':''}">${p}</button>`).join('')}</div>
+    <div class="text-xs text-txt2 mb-1">➕ Escreva outra parte (ex: bíceps, trapézio, posterior):</div>
+    <div class="flex gap-2 mb-2">
+      <input id="parteCustom" placeholder="Digite aqui..." style="flex:1">
+      <button onclick="addParteCustom()" class="btn-prim px-4">+</button>
+    </div>
+    ${custom.length?`<div class="flex flex-wrap gap-1 mb-2">${custom.map(p=>`<button onclick="toggleParte('${p}')" class="chip active">${p} ✕</button>`).join('')}</div>`:''}
+    <div class="text-sm text-txt2 mb-1">Equipamentos</div>
+    <div class="flex flex-wrap gap-1 mb-3">${eqs.map(e=>`<button onclick="toggleEq('${e}')" class="chip ${temp.selEq.includes(e)?'active':''}">${e}</button>`).join('')}</div>
+    <select id="trNivel" class="mb-2"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>
+    <select id="trTempo" class="mb-2"><option>20</option><option>30</option><option selected>45</option><option>60</option></select>
+    <button onclick="gerarTreino()" class="btn-prim w-full py-3 mt-2">Gerar 🔥</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function addParteCustom(){
+  const inp=document.getElementById('parteCustom');
+  const raw=inp?inp.value.trim():'';
+  if(!raw){toast('Digite uma parte');return;}
+  const norm=normalizarParte(raw)||raw;
+  if(temp.selPartes.includes(norm)){toast('Já adicionado');inp.value='';return;}
+  temp.selPartes.push(norm);
+  adicionarParteCustomizada(norm);
+  inp.value='';
+  toast('Adicionado: '+norm);
+  abrirGerarTreino();
+}
+function toggleParte(p){ if(temp.selPartes.includes(p))temp.selPartes=temp.selPartes.filter(x=>x!==p); else temp.selPartes.push(p); abrirGerarTreino(); }
+function toggleEq(e){ if(temp.selEq.includes(e))temp.selEq=temp.selEq.filter(x=>x!==e); else temp.selEq.push(e); D.saude.equipamentos=temp.selEq.slice(); salvar(); abrirGerarTreino(); }
+function gerarTreino(){
+  if(!temp.selPartes.length){toast('Escolha 1 parte');return;}
+  const nivel=document.getElementById('trNivel').value;
+  const dur=parseInt(document.getElementById('trTempo').value);
+  const eqs=temp.selEq.length?temp.selEq:['Peso do Corpo'];
+  let pool=[]; temp.selPartes.forEach(p=>{ (TREINO_DB[p]||[]).forEach(ex=>{ if(eqs.includes(ex.eq)) pool.push(ex); }); });
+  if(!pool.length){ toast('Sem exercícios com esses equipamentos'); return; }
+  const qtd=Math.min(8,Math.max(5,Math.floor(dur/10)));
+  const shuffled=pool.sort(()=>Math.random()-0.5).slice(0,qtd);
+  const series=nivel==='Iniciante'?'3x10':nivel==='Intermediário'?'4x12':'5x8';
+  D.saude.treinoHoje={id:uid(),nome:`Treino de ${temp.selPartes.join('+')} - ${dur}min`,partes:temp.selPartes,duracao:dur,exercicios:shuffled.map(ex=>({...ex,id:uid(),series,descanso:'60s',feito:false})),concluido:false,data:hojeISO(),calorias:Math.round(dur*6)};
+  salvar(); fecharModais(); toast('Gerado!'); abrirTreinoAtivo();
+}
+function abrirTreinoAtivo(){
+  const t=D.saude.treinoHoje; if(!t)return;
+  telaCheia(`<div class="wrap"><div class="flex justify-between items-center mb-4"><h2 class="font-black text-xl">${t.nome}</h2><button onclick="fecharModais()" class="ico-btn">✖</button></div><div class="prog-bg h-3 mb-3"><div class="prog-fill" style="width:${(t.exercicios.filter(e=>e.feito).length/t.exercicios.length)*100}%"></div></div><div class="text-txt2 text-sm mb-4">${t.exercicios.filter(e=>e.feito).length}/${t.exercicios.length} feitos • ${t.calorias} kcal</div>${t.exercicios.map((e,i)=>`<div class="card p-4 mb-3 ${e.feito?'opacity-60':''}"><div class="flex gap-2"><div class="anim-muscle" style="font-size:40px;">${e.anim}</div><div class="flex-1"><div class="font-bold ${e.feito?'riscado':''}">${i+1}. ${e.n}</div><div class="text-txt2 text-xs">${e.eq} • ${e.series} • ${e.descanso}</div></div><button onclick="toggleExercicio(${i})" class="chk ${e.feito?'on':''}">${e.feito?'✓':''}</button></div><div class="text-xs text-txt2 mt-2">${e.d}</div><button onclick="verComoFazer(${i})" class="w-full mt-2 border border-borda py-1.5 rounded-lg text-xs">▶️ Ver como fazer + vídeo</button></div>`).join('')}${t.exercicios.every(e=>e.feito)&&!t.concluido?`<button onclick="concluirTreino()" class="w-full btn-prim py-4 mb-3">Concluir ✅ +50 XP</button>`:''}${t.concluido?`<div class="text-center text-menta font-bold text-lg mb-3">✅ Concluído!</div>`:''}<button onclick="fecharModais();abrirGerarTreino()" class="w-full border border-borda py-3 rounded-2xl mb-3">Trocar Treino</button></div>`);
+}
+function toggleExercicio(i){ const t=D.saude.treinoHoje; if(!t)return; t.exercicios[i].feito=!t.exercicios[i].feito; salvar(); abrirTreinoAtivo(); }
+function concluirTreino(){
+  const t=D.saude.treinoHoje; if(!t)return;
+  t.concluido=true; D.saude.treinos.push({id:uid(),data:hojeISO(),tipo:t.partes.join('+'),tempo:t.duracao,cal:t.calorias});
+  ganharXP(50); salvar(); confete(); fecharModais(); toast('+50 XP!'); irTab('inicio');
+}
+function verComoFazer(i){
+  const t=D.saude.treinoHoje; if(!t||!t.exercicios[i])return;
+  const e=t.exercicios[i];
+  const yt=e.yt||encodeURIComponent('como fazer '+e.n);
+  modal(`<h3 class="font-bold mb-2">${e.anim} ${e.n}</h3>
+    <div class="yt-box"><iframe src="https://www.youtube.com/embed?listType=search&list=${yt}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="text-xs text-txt2 mb-2">Se o vídeo não carregar, <a href="https://www.youtube.com/results?search_query=${yt}" target="_blank" class="text-destaque underline">abra no YouTube</a></div>
+    <div class="anim-squat text-4xl text-center my-2">${e.anim}</div>
+    <div class="text-sm mb-2"><b>1.</b> Posição inicial: prepare o corpo.</div>
+    <div class="text-sm mb-2"><b>2.</b> Execução: ${e.d}</div>
+    <div class="text-sm mb-2"><b>3.</b> Erro comum: não curve as costas.</div>
+    <div class="text-xs text-menta mb-3">💡 Solta o ar na força.</div>
+    <button onclick="fecharModais()" class="btn-prim w-full py-3">Entendi</button>`);
+}
+
+// ===== AGENDA DE TREINOS =====
+function abrirAgendaTreinos(){
+  const semana=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const dias=[];
+  for(let i=0;i<7;i++){
+    const d=new Date(); d.setDate(d.getDate()+i);
+    const iso=d.toISOString().slice(0,10);
+    dias.push({iso,dia:semana[d.getDay()],num:d.getDate()});
+  }
+  const ags=D.saude.agendaTreinos.sort((a,b)=>a.data.localeCompare(b.data));
+  telaCheia(`<div class="wrap">
+    <div class="flex justify-between items-center mb-4"><h2 class="font-black text-xl">📅 Agenda de Treinos</h2><button onclick="fecharModais()" class="ico-btn">✖</button></div>
+    <div class="card p-3 mb-4">
+      <div class="text-xs text-txt2 mb-2">Próximos 7 dias</div>
+      <div class="flex gap-1 scroll-x">
+        ${dias.map(d=>{
+          const temTreino=ags.some(a=>a.data===d.iso);
+          const hoje=d.iso===hojeISO();
+          return `<div class="agenda-dia ${temTreino?'treino':''} ${hoje?'on':''}"><div>${d.dia}</div><div class="font-bold">${d.num}</div></div>`;
+        }).join('')}
+      </div>
+    </div>
+    <button onclick="novoTreinoAgenda()" class="btn-prim w-full py-3 mb-4">+ Novo treino agendado</button>
+    <div class="text-txt2 text-xs mb-2">SEUS TREINOS (${ags.length})</div>
+    ${ags.length?ags.map(a=>{
+      const hoje=a.data===hojeISO();
+      const passou=a.data<hojeISO();
+      return `<div class="card p-3 mb-2 ${passou?'opacity-50':''}">
+        <div class="flex justify-between mb-1"><div class="font-bold">${a.partes.join(' + ')}</div><div class="text-xs ${hoje?'text-destaque':''}">${hoje?'HOJE':dataBR(a.data)}</div></div>
+        <div class="text-xs text-txt2 mb-2">${a.duracao}min • ${a.horario||'sem horário'} • ${a.nivel}</div>
+        <div class="flex gap-2">
+          ${!passou?`<button onclick="gerarTreinoDaAgenda('${a.id}')" class="flex-1 btn-prim py-2 text-sm">${hoje?'Fazer agora':'Gerar treino'}</button>`:''}
+          <button onclick="excluirTreinoAgenda('${a.id}')" class="ico-btn text-alerta">🗑️</button>
+        </div>
+      </div>`;
+    }).join(''):'<div class="text-txt2 text-center py-8">Nenhum treino agendado</div>'}
+    <button onclick="gerarAgendaSemana()" class="w-full border border-borda py-3 rounded-2xl mt-3">✨ Gerar agenda automática (7 dias)</button>
+  </div>`);
+}
+function novoTreinoAgenda(){
+  const partesFixas=['Peito','Costas','Ombro','Braço','Perna','Glúteo','Panturrilha','Abdômen','Cardio','Full Body'];
+  temp.agSelPartes=[];
+  const custom=(temp.agCustomPartes||[]);
+  modal(`<h3 class="font-bold mb-3">Novo treino agendado</h3>
+    <label class="text-sm text-txt2">Partes</label>
+    <div class="flex flex-wrap gap-1 mt-1 mb-2">${partesFixas.map(p=>`<button onclick="agToggleParte('${p}')" class="chip ${temp.agSelPartes.includes(p)?'active':''}">${p}</button>`).join('')}</div>
+    <div class="text-xs text-txt2 mb-1">➕ Escreva outra parte:</div>
+    <div class="flex gap-2 mb-2"><input id="agParteCustom" placeholder="Digite aqui..." style="flex:1"><button onclick="agAddParteCustom()" class="btn-prim px-4">+</button></div>
+    ${custom.length?`<div class="flex flex-wrap gap-1 mb-2">${custom.map(p=>`<button onclick="agToggleParte('${p}')" class="chip ${temp.agSelPartes.includes(p)?'active':''}">${p}</button>`).join('')}</div>`:''}
+    <label class="text-sm text-txt2">Data</label><input id="agData" type="date" value="${hojeISO()}" class="mt-1">
+    <label class="text-sm text-txt2 mt-2 block">Horário</label><input id="agHora" type="time" class="mt-1">
+    <label class="text-sm text-txt2 mt-2 block">Duração (min)</label><select id="agDur" class="mt-1"><option>30</option><option selected>45</option><option>60</option></select>
+    <label class="text-sm text-txt2 mt-2 block">Nível</label><select id="agNiv" class="mt-1"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>
+    <button onclick="salvarTreinoAgenda()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais();abrirAgendaTreinos()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function agAddParteCustom(){
+  const inp=document.getElementById('agParteCustom');
+  const raw=inp?inp.value.trim():'';
+  if(!raw){toast('Digite uma parte');return;}
+  const norm=normalizarParte(raw)||raw;
+  temp.agCustomPartes=temp.agCustomPartes||[];
+  if(temp.agSelPartes.includes(norm)){toast('Já adicionado');inp.value='';return;}
+  temp.agSelPartes.push(norm);
+  if(!temp.agCustomPartes.includes(norm)) temp.agCustomPartes.push(norm);
+  adicionarParteCustomizada(norm);
+  inp.value='';
+  toast('Adicionado: '+norm);
+  novoTreinoAgenda();
+}
+function agToggleParte(p){ if(temp.agSelPartes.includes(p))temp.agSelPartes=temp.agSelPartes.filter(x=>x!==p); else temp.agSelPartes.push(p); novoTreinoAgenda(); }
+function salvarTreinoAgenda(){
+  if(!temp.agSelPartes.length){toast('Escolha 1 parte');return;}
+  const data=document.getElementById('agData').value;
+  if(!data){toast('Data inválida');return;}
+  D.saude.agendaTreinos.push({id:uid(),partes:temp.agSelPartes.slice(),data,horario:document.getElementById('agHora').value,duracao:parseInt(document.getElementById('agDur').value),nivel:document.getElementById('agNiv').value});
+  salvar(); toast('Agendado!'); abrirAgendaTreinos();
+}
+function excluirTreinoAgenda(id){ if(!confirm('Excluir?'))return; D.saude.agendaTreinos=D.saude.agendaTreinos.filter(a=>a.id!==id); salvar(); abrirAgendaTreinos(); }
+function gerarTreinoDaAgenda(id){
+  const a=D.saude.agendaTreinos.find(x=>x.id===id); if(!a)return;
+  temp.selPartes=a.partes.slice();
+  temp.selEq=D.saude.equipamentos.length?D.saude.equipamentos:['Peso do Corpo'];
+  const eqs=temp.selEq;
+  let pool=[]; a.partes.forEach(p=>{ (TREINO_DB[p]||[]).forEach(ex=>{ if(eqs.includes(ex.eq)) pool.push(ex); }); });
+  if(!pool.length){ toast('Sem exercícios com esses equipamentos'); return; }
+  const qtd=Math.min(8,Math.max(5,Math.floor(a.duracao/10)));
+  const shuffled=pool.sort(()=>Math.random()-0.5).slice(0,qtd);
+  const series=a.nivel==='Iniciante'?'3x10':a.nivel==='Intermediário'?'4x12':'5x8';
+  D.saude.treinoHoje={id:uid(),nome:`${a.partes.join('+')} - ${a.duracao}min`,partes:a.partes,duracao:a.duracao,exercicios:shuffled.map(ex=>({...ex,id:uid(),series,descanso:'60s',feito:false})),concluido:false,data:hojeISO(),calorias:Math.round(a.duracao*6)};
+  salvar(); fecharModais(); toast('Treino gerado!'); abrirTreinoAtivo();
+}
+function gerarAgendaSemana(){
+  const combinacoes=[['Peito','Braço'],['Costas','Ombro'],['Perna','Glúteo'],['Cardio','Abdômen'],['Peito','Costas'],['Full Body'],['Cardio']];
+  for(let i=0;i<7;i++){
+    const d=new Date(); d.setDate(d.getDate()+i);
+    const iso=d.toISOString().slice(0,10);
+    if(D.saude.agendaTreinos.some(a=>a.data===iso)) continue;
+    D.saude.agendaTreinos.push({id:uid(),partes:combinacoes[i%combinacoes.length],data:iso,horario:'',duracao:45,nivel:'Intermediário'});
+  }
+  salvar(); toast('Agenda criada!'); abrirAgendaTreinos();
+}
+
+// ===== DIETA =====
+const DIETA_DB={
+  'cafe':[
+    {n:'2 ovos + pão + banana',kcal:300,custo:5,ing:['Ovo','Pão','Banana'],emoji:'🍳',receita:'Ovos mexidos + pão + banana',passos:['Bata 2 ovos com um garfo','Aqueça uma frigideira com um fio de óleo, mexa os ovos por 2 min','Toste o pão e sirva com a banana em rodelas'],dica:'Café da manhã completo com proteína + carbo + fruta.'},
+    {n:'Aveia com leite e banana',kcal:280,custo:4,ing:['Aveia','Leite','Banana'],emoji:'🥣',receita:'Mingau de aveia',passos:['Coloque 3 colheres de aveia e 200ml de leite numa panela','Cozinhe em fogo baixo mexendo por 3 min','Amasse meia banana, misture e sirva morno'],dica:'Adoce com canela em vez de açúcar.'},
+    {n:'Tapioca com ovo',kcal:250,custo:4,ing:['Ovo','Goma de tapioca'],emoji:'🥞',receita:'Tapioca recheada',passos:['Espalhe a goma na frigideira quente','Quando soltar, vire','Bata 1 ovo, frite, coloque em cima e dobre a tapioca'],dica:'Pode colocar queijo se tiver.'}
+  ],
+  'almoco':[
+    {n:'Arroz + Feijão + Frango',kcal:550,custo:12,ing:['Arroz','Feijão','Frango'],emoji:'🍛',receita:'Prato brasileiro',passos:['Cozinhe o arroz (1 xícara arroz + 2 xíc. água, 15 min)','Aqueça o feijão já temperado','Grelhe o frango temperado com sal e alho por 6 min cada lado'],dica:'O prato mais equilibrado do Brasil: carbo + proteína + fibra.'},
+    {n:'Macarrão com carne',kcal:600,custo:10,ing:['Macarrão','Carne'],emoji:'🍝',receita:'Macarrão à bolonhesa caseira',passos:['Cozinhe o macarrão em água fervente com sal por 8 min','Refogue a carne moída com cebola e alho por 6 min','Misture o molho de tomate, junte o macarrão e sirva'],dica:'Rende 2 porções, guarde metade para amanhã.'},
+    {n:'Arroz + Ovo + Legumes',kcal:450,custo:8,ing:['Arroz','Ovo','Legumes'],emoji:'🍚',receita:'Arroz de forno rápido',passos:['Refogue legumes (cenoura, abobrinha) picados','Junte o arroz cozido e 2 ovos mexidos','Misture bem, sirva quente'],dica:'Aproveita o que sobrou na geladeira.'}
+  ],
+  'lanche':[
+    {n:'Banana + Aveia',kcal:200,custo:3,ing:['Banana','Aveia'],emoji:'🍌',receita:'Banana amassada com aveia',passos:['Amasse 1 banana madura','Misture 2 colheres de aveia','Sirva na hora'],dica:'Ótimo pré-treino.'},
+    {n:'Pão com ovo',kcal:220,custo:3,ing:['Pão','Ovo'],emoji:'🥪',receita:'Sanduíche de ovo',passos:['Bata 1 ovo com sal','Frite em frigideira antiaderente','Coloque no pão e sirva'],dica:'Adicione orégano para dar sabor.'}
+  ],
+  'janta':[
+    {n:'Macarrão + Ovo',kcal:400,custo:8,ing:['Macarrão','Ovo'],emoji:'🍝',receita:'Macarrão alho e óleo com ovo',passos:['Cozinhe o macarrão por 8 min','Doure alho no azeite, jogue o macarrão e mexa','Frite 1 ovo e coloque em cima'],dica:'Janta leve e barata.'},
+    {n:'Arroz + Frango',kcal:450,custo:10,ing:['Arroz','Frango'],emoji:'🍗',receita:'Frango desfiado com arroz',passos:['Cozinhe e desfie o frango','Refogue com alho e cebola','Misture com o arroz cozido'],dica:'Rende para 2 refeições.'},
+    {n:'Batata + Carne',kcal:500,custo:12,ing:['Batata','Carne'],emoji:'🥩',receita:'Carne com batata cozida',passos:['Cozinhe as batatas em rodelas por 10 min','Grelhe a carne com sal grosso por 4 min cada lado','Sirva tudo junto'],dica:'Proteína + carbo pra recuperar do treino.'}
+  ]
+};
+function abrirDieta(){
+  const dh=D.saude.dietaHoje;
+  if(dh){ mostrarDieta(); return; }
+  modal(`<h3 class="font-bold mb-3">🍽️ Gerar Dieta</h3>
+    <select id="dtObj"><option>Emagrecer</option><option>Ganhar Massa</option><option>Manter</option><option>Economizar</option></select>
+    <input id="dtOrc" inputmode="decimal" value="20" placeholder="Gasto/dia" class="mt-2">
+    <div class="text-sm text-txt2 mt-2 mb-1">O que tem em casa</div>
+    <div class="flex flex-wrap gap-1">${['Arroz','Feijão','Ovo','Frango','Carne','Macarrão','Pão','Leite','Banana','Aveia','Batata','Legumes','Goma de tapioca'].map(i=>`<button onclick="toggleIng('${i}')" class="chip ${(temp.dtIngs||[]).includes(i)?'active':''}">${i}</button>`).join('')}</div>
+    <button onclick="gerarDieta()" class="btn-prim w-full py-3 mt-3">Gerar 🔥</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function toggleIng(i){ temp.dtIngs=temp.dtIngs||[]; if(temp.dtIngs.includes(i))temp.dtIngs=temp.dtIngs.filter(x=>x!==i); else temp.dtIngs.push(i); abrirDieta(); }
+function gerarDieta(){
+  const ing=temp.dtIngs||[];
+  const esc=(arr)=>{ const ok=arr.filter(x=>x.ing.every(i=>ing.length===0||ing.includes(i))); return (ok.length?ok:arr)[Math.floor(Math.random()*(ok.length||arr.length))]; };
+  const dh={cafe:esc(DIETA_DB.cafe),almoco:esc(DIETA_DB.almoco),lanche:esc(DIETA_DB.lanche),janta:esc(DIETA_DB.janta)};
+  ['cafe','almoco','lanche','janta'].forEach(k=>{ dh[k]={...dh[k],comido:false}; });
+  dh.calorias=Object.values(dh).reduce((a,x)=>a+(x.kcal||0),0);
+  dh.custo=Object.values(dh).reduce((a,x)=>a+(x.custo||0),0);
+  dh.data=hojeISO();
+  D.saude.dietaHoje=dh; salvar(); fecharModais(); toast('Gerada!'); mostrarDieta();
+}
+function mostrarDieta(){
+  const dh=D.saude.dietaHoje; if(!dh)return;
+  telaCheia(`<div class="wrap"><div class="flex justify-between items-center mb-4"><h2 class="font-black text-xl">🍽️ Dieta</h2><button onclick="fecharModais()" class="ico-btn">✖</button></div>
+    ${['cafe','almoco','lanche','janta'].map(k=>dh[k]?`<div class="card p-4 mb-3 ${dh[k].comido?'opacity-60':''}">
+      <div class="flex justify-between mb-1"><div class="font-bold">${{cafe:'☕ Café',almoco:'🍛 Almoço',lanche:'🥪 Lanche',janta:'🍽️ Janta'}[k]} ${dh[k].emoji||''}</div><div class="text-destaque font-bold">${fmtR(dh[k].custo)}</div></div>
+      <div class="text-sm ${dh[k].comido?'riscado':''}">${dh[k].n}</div>
+      <div class="text-xs text-txt2">${dh[k].kcal} kcal • ${dh[k].ing.join(', ')}</div>
+      <div class="flex gap-2 mt-2">
+        ${!dh[k].comido?`<button onclick="comiRefeicao('${k}')" class="flex-1 border border-borda py-1.5 rounded-lg text-xs">✅ Já comi</button>`:'<div class="text-xs text-menta py-1.5">✅ Comido</div>'}
+        <button onclick="verTutorial('${k}')" class="flex-1 border border-secundario text-secundario py-1.5 rounded-lg text-xs">📖 Tutorial</button>
+        <button onclick="trocarRefeicao('${k}')" class="flex-1 border border-borda py-1.5 rounded-lg text-xs">🔄 Trocar</button>
+      </div>
+    </div>`:'').join('')}
+    <div class="card p-4 mb-3 text-center"><div class="text-sm">Total: <b class="text-destaque">${dh.calorias} kcal</b> • <b class="text-menta">${fmtR(dh.custo)}</b></div></div>
+    <button onclick="D.saude.dietaHoje=null;salvar();fecharModais();abrirDieta()" class="w-full btn-prim py-3 mb-2">Gerar Dieta de Amanhã</button>
+    <button onclick="verReceitas()" class="w-full border border-borda py-3 rounded-2xl mb-2">Ver 10 Receitas com Tutorial</button>
+    </div>`);
+}
+function verTutorial(k){
+  const dh=D.saude.dietaHoje; if(!dh||!dh[k])return;
+  const r=dh[k];
+  modal(`<h3 class="font-bold mb-2">${r.emoji||'🍽️'} ${r.receita||r.n}</h3>
+    <div class="text-txt2 text-xs mb-3">${r.kcal} kcal • ${fmtR(r.custo)} • Ingredientes: ${r.ing.join(', ')}</div>
+    <div class="text-sm font-bold mb-2">👨‍🍳 Como fazer:</div>
+    ${(r.passos||[]).map((p,i)=>`<div class="passo"><div class="passo-num">${i+1}</div><div class="text-sm">${p}</div></div>`).join('')}
+    <div class="text-xs text-menta mt-3 mb-3">💡 ${r.dica||'Bom apetite!'}</div>
+    <button onclick="fecharModais();mostrarDieta()" class="btn-prim w-full py-3">Voltar</button>`);
+}
+function trocarRefeicao(k){
+  const ing=temp.dtIngs||[];
+  const atual=D.saude.dietaHoje[k];
+  const pool=DIETA_DB[k].filter(x=>x.n!==atual.n);
+  if(!pool.length){toast('Sem alternativas');return;}
+  const ok=pool.filter(x=>x.ing.every(i=>ing.length===0||ing.includes(i)));
+  const escolha=(ok.length?ok:pool)[Math.floor(Math.random()*(ok.length||pool.length))];
+  D.saude.dietaHoje[k]={...escolha,comido:false};
+  const dh=D.saude.dietaHoje;
+  dh.calorias=['cafe','almoco','lanche','janta'].reduce((a,x)=>a+(dh[x]?.kcal||0),0);
+  dh.custo=['cafe','almoco','lanche','janta'].reduce((a,x)=>a+(dh[x]?.custo||0),0);
+  salvar(); toast('Trocado!'); mostrarDieta();
+}
+function comiRefeicao(k){ const dh=D.saude.dietaHoje; if(!dh||!dh[k])return; dh[k].comido=true; ganharXP(10); salvar(); toast('+10 XP'); mostrarDieta(); }
+function verReceitas(){
+  modal(`<h3 class="font-bold mb-3">🍳 10 Receitas Baratas</h3>
+    ${[
+      ['Ovo mexido com pão','R$3','200','🍳',['Bata 2 ovos com garfo','Frite mexendo por 2 min','Sirva no pão tostado'],'Café da manhã rápido.'],
+      ['Macarrão alho e óleo','R$4','350','🍝',['Cozinhe macarrão 8 min','Doure 3 dentes de alho no azeite','Jogue o macarrão escorrido e misture'],'Clássico barato.'],
+      ['Arroz com ovo','R$3','300','🍚',['Refogue arroz cozido por 2 min','Junte 1 ovo mexido','Tempere com sal e cheiro-verde'],'Sobra de arroz vira prato novo.'],
+      ['Banana com aveia','R$2','180','🍌',['Amasse 1 banana','Misture 2 col. de aveia','Sirva na hora'],'Pré-treino perfeito.'],
+      ['Frango com batata','R$10','450','🍗',['Tempere e grelhe o frango','Cozinhe batatas em rodelas','Sirva junto'],'Proteína + carbo.'],
+      ['Feijão com arroz','R$4','400','🍛',['Cozinhe o feijão','Faça o arroz','Sirva com couve se tiver'],'Base brasileira.'],
+      ['Pão com queijo','R$3','250','🧀',['Corte o pão','Coloque queijo','Aqueça na frigideira 2 min cada lado'],'Lanche rápido.'],
+      ['Salada de tomate','R$3','80','🥗',['Corte 2 tomates','Tempere com azeite e sal','Oregano opcional'],'Leve e saudável.'],
+      ['Mingau de aveia','R$3','220','🥣',['Cozinhe 3 col. aveia em 200ml leite','Mexa 3 min','Adoce com canela'],'Aquece e mata fome.'],
+      ['Omelete de legumes','R$5','250','🍳',['Bata 2 ovos','Junte legumes picados','Frite dos dois lados'],'Aproveita sobras.']
+    ].map(([n,c,k,e,passos,dica],idx)=>`<div class="card p-3 mb-2" onclick="verTutorialReceita(${idx})" style="cursor:pointer"><div class="flex justify-between"><div class="font-bold text-sm">${e} ${n}</div><div class="text-destaque text-xs">${c}</div></div><div class="text-txt2 text-xs">${k} kcal • toque para ver como fazer</div></div>`).join('')}
+    <button onclick="fecharModais()" class="btn-prim w-full py-3 mt-3">Fechar</button>`);
+}
+function verTutorialReceita(idx){
+  const recs=[
+    ['Ovo mexido com pão','R$3','200','🍳',['Bata 2 ovos com um garfo até ficarem homogêneos','Aqueça uma frigideira antiaderente com um fio de óleo e mexa os ovos por 2 min','Toste o pão e sirva com os ovos em cima'],'Sal e pimenta a gosto.'],
+    ['Macarrão alho e óleo','R$4','350','🍝',['Cozinhe o macarrão em água fervente com sal por 8 min','Doure 3 dentes de alho picados no azeite em fogo baixo','Escorra o macarrão, junte ao azeite com alho e misture'],'Salsinha por cima fica ótimo.'],
+    ['Arroz com ovo','R$3','300','🍚',['Refogue o arroz já cozido por 2 min','Junte 1 ovo e mexa até cozinhar','Tempere com sal e cheiro-verde'],'Ideal para reaproveitar.'],
+    ['Banana com aveia','R$2','180','🍌',['Amasse 1 banana madura com garfo','Misture 2 colheres de aveia','Sirva na hora ou leve à geladeira 10 min'],'Energia rápida.'],
+    ['Frango com batata','R$10','450','🍗',['Tempere o frango com sal, alho e limão','Grelhe por 6 min cada lado','Cozinhe as batatas em rodelas por 10 min e sirva junto'],'Almoço completo.'],
+    ['Feijão com arroz','R$4','400','🍛',['Cozinhe o feijão (deixar de molho antes ajuda)','Faça o arroz branco','Sirva com couve refogada se tiver'],'Combinação perfeita.'],
+    ['Pão com queijo','R$3','250','🧀',['Corte o pão ao meio','Coloque uma fatia de queijo','Aqueça na frigideira 2 min cada lado'],'Lanche em 5 min.'],
+    ['Salada de tomate','R$3','80','🥗',['Corte 2 tomates em rodelas','Tempere com azeite, sal e orégano','Sirva gelado'],'Leve e refrescante.'],
+    ['Mingau de aveia','R$3','220','🥣',['Coloque 3 col. de aveia e 200ml de leite numa panela','Cozinhe mexendo por 3 min','Adoce com canela e sirva morno'],'Aconchego no frio.'],
+    ['Omelete de legumes','R$5','250','🍳',['Bata 2 ovos com sal','Junte legumes picados (cenoura, abobrinha, tomate)','Frite em fogo baixo dos dois lados'],'Aproveita o que tem.']
+  ];
+  const r=recs[idx]; if(!r)return;
+  const [n,c,k,e,passos,dica]=r;
+  modal(`<h3 class="font-bold mb-2">${e} ${n}</h3>
+    <div class="text-txt2 text-xs mb-3">${k} kcal • ${c}</div>
+    <div class="text-sm font-bold mb-2">👨‍🍳 Como fazer:</div>
+    ${passos.map((p,i)=>`<div class="passo"><div class="passo-num">${i+1}</div><div class="text-sm">${p}</div></div>`).join('')}
+    <div class="text-xs text-menta mt-3 mb-3">💡 ${dica}</div>
+    <button onclick="fecharModais()" class="btn-prim w-full py-3">Fechar</button>`);
+}
+
+// ===== SONO =====
+function avaliarSono(horas){
+  const h = parseFloat(horas)||0;
+  if(h < 6) return {qual:'Ruim', emoji:'😩', cor:'text-alerta', msg:'Você dormiu pouco! Tenta dormir mais cedo hoje.'};
+  if(h < 7) return {qual:'Bom', emoji:'🙂', cor:'text-destaque', msg:'Foi razoável, tenta chegar em 8h.'};
+  if(h <= 9) return {qual:'Ótimo', emoji:'🤩', cor:'text-menta', msg:'Sono perfeito! Você vai acordar disposto!'};
+  return {qual:'Bom', emoji:'🙂', cor:'text-destaque', msg:'Dormiu bastante! Cuidado com o excesso, 7-9h é o ideal.'};
+}
+function abrirSono(){
+  const s=D.saude.sono.find(x=>x.data===hojeISO())||{ini:'',fim:''};
+  modal(`<h3 class="font-bold mb-3">😴 Sono</h3>
+    <label class="text-sm text-txt2">Dormi às</label><input id="sonoIni" type="time" value="${s.ini||''}">
+    <label class="text-sm text-txt2 mt-2 block">Acordei às</label><input id="sonoFim" type="time" value="${s.fim||''}">
+    <button onclick="calcularSono()" class="btn-prim w-full py-3 mt-3">Calcular meu sono</button>
+    <div id="sonoResult" class="mt-3"></div>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Fechar</button>`);
+  setTimeout(calcularSono,50);
+}
+function calcularSono(){
+  const i=document.getElementById('sonoIni').value, f=document.getElementById('sonoFim').value;
+  if(!i||!f){document.getElementById('sonoResult').innerHTML='<div class="err">Preencha os horários</div>';return;}
+  const [ih,im]=i.split(':').map(Number), [fh,fm]=f.split(':').map(Number);
+  let min=(fh*60+fm)-(ih*60+im); if(min<0)min+=1440;
+  const h=(min/60).toFixed(1);
+  const aval = avaliarSono(h);
+  D.saude.sono=D.saude.sono.filter(s=>s.data!==hojeISO());
+  D.saude.sono.push({data:hojeISO(),ini:i,fim:f,horas:+h,qual:aval.qual});
+  salvar(); ganharXP(10);
+  const hh = Math.floor(min/60), mm = min%60;
+  document.getElementById('sonoResult').innerHTML=`
+    <div class="card p-4 text-center mb-2" style="background:rgba(198,255,0,.08);border-color:rgba(198,255,0,.3);">
+      <div class="text-3xl font-black text-destaque mb-1">${hh}h ${mm}min</div>
+      <div class="text-xs text-txt2 mb-2">${i} → ${f}</div>
+      <div class="text-2xl mb-1">${aval.emoji}</div>
+      <div class="font-bold ${aval.cor} text-lg">Sono ${aval.qual}</div>
+      <div class="text-xs text-txt2 mt-2">${aval.msg}</div>
+      <div class="text-xs text-menta mt-2 font-bold">+10 XP registrado ✅</div>
+    </div>
+    <div class="text-xs text-txt2 text-center">Avaliação automática:<br>😩 &lt;6h • 🙂 6-7h • 🤩 7-9h • 🙂 &gt;9h</div>`;
+}
+function setQualSono(q){ /* removido - qualidade automática */ }
+
+// ===== HUMOR/HÁBITOS/LEMBRETES =====
+function abrirHumor(){
+  modal(`<h3 class="font-bold mb-3">Humor</h3>
+    <div class="grid grid-cols-5 gap-2 mb-3">${['😢','😐','🙂','😊','😄'].map(e=>`<button onclick="document.getElementById('humorSel').value='${e}';this.parentElement.querySelectorAll('button').forEach(b=>b.style.background='');this.style.background='#C6FF00';this.style.color='#0B0F1A'" class="card p-2 text-2xl">${e}</button>`).join('')}</div>
+    <input type="hidden" id="humorSel" value="🙂">
+    <textarea id="humorTxt" rows="3" placeholder="Como se sente?"></textarea>
+    <button onclick="salvarHumor()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarHumor(){
+  const h=document.getElementById('humorSel').value;
+  const t=document.getElementById('humorTxt').value;
+  D.saude.humor=D.saude.humor.filter(x=>x.data!==hojeISO());
+  D.saude.humor.push({data:hojeISO(),emoji:h,texto:t}); salvar(); fecharModais(); toast('Salvo');
+}
+function abrirNovoHabito(){
+  modal(`<h3 class="font-bold mb-3">Novo Hábito</h3>
+    <input id="hbNome" placeholder="Nome">
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${['Beber água','Ler','Exercitar','Meditar','Estudar'].map(s=>`<button onclick="document.getElementById('hbNome').value='${s}'" class="chip sug">${s}</button>`).join('')}</div>
+    <button onclick="salvarHabito()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarHabito(){ const n=document.getElementById('hbNome').value.trim(); if(!n){toast('Nome obrigatório');return;} D.saude.habitos.push({id:uid(),nome:n,checks:[]}); salvar(); fecharModais(); toast('Criado'); }
+function abrirLembrete(){
+  modal(`<h3 class="font-bold mb-3">Novo Lembrete</h3>
+    <input id="lbTxt" placeholder="Lembrete...">
+    <div class="flex gap-2 mt-2 scroll-x pb-1">${['Beber água','Remédio','Pagar conta','Exercício'].map(s=>`<button onclick="document.getElementById('lbTxt').value='${s}'" class="chip sug">${s}</button>`).join('')}</div>
+    <button onclick="salvarLembrete()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarLembrete(){ const t=document.getElementById('lbTxt').value.trim(); if(!t){toast('Digite');return;} D.rotina.lembretes.push({id:uid(),texto:t}); salvar(); fecharModais(); toast('Criado'); irTab(tabAtual); }
+function excluirLembrete(id){ D.rotina.lembretes=D.rotina.lembretes.filter(l=>l.id!==id); salvar(); irTab(tabAtual); }
+
+// ===== EVOLUÇÃO =====
+function abrirEvolucao(){
+  const ev=D.saude.evolucao;
+  telaCheia(`<div class="wrap"><div class="flex justify-between items-center mb-4"><h2 class="font-black text-xl">📸 Evolução</h2><button onclick="fecharModais()" class="ico-btn">✖</button></div><div class="card p-4 mb-3"><div class="text-sm font-bold mb-2">Foto de hoje</div><input id="evFoto" type="file" accept="image/*" capture="environment" class="text-sm"><input id="evPeso" inputmode="decimal" placeholder="Peso hoje" class="mt-2"><input id="evCintura" inputmode="decimal" placeholder="Cintura (cm)" class="mt-2"><button onclick="salvarFotoEvolucao()" class="btn-prim w-full py-3 mt-2">Salvar</button></div>${ev.length?ev.slice().reverse().map(e=>`<div class="card p-3 mb-2 flex gap-2 items-center">${e.foto?`<img src="${e.foto}" style="width:60px;height:60px;object-fit:cover;border-radius:12px;">`:'<div class="text-3xl">📷</div>'}<div class="flex-1"><div class="text-sm font-bold">${dataBR(e.data)}</div><div class="text-txt2 text-xs">${e.peso}kg ${e.cintura?'• '+e.cintura+'cm':''}</div></div><button onclick="excluirFotoEvolucao('${e.id}')" class="ico-btn text-alerta">🗑️</button></div>`).join(''):'<div class="text-txt2 text-center py-6">Nenhuma foto</div>'}</div>`);
+}
+function salvarFotoEvolucao(){
+  const p=parseFloat(document.getElementById('evPeso').value.replace(',','.'));
+  if(isNaN(p)||p<=0){toast('Peso inválido');return;}
+  const fi=document.getElementById('evFoto');
+  const cintura=parseFloat(document.getElementById('evCintura').value)||null;
+  const fin=(foto)=>{ D.saude.evolucao.push({id:uid(),data:hojeISO(),peso:p,cintura,foto:foto||null}); salvar(); toast('Salva!'); abrirEvolucao(); };
+  if(fi.files&&fi.files[0]){const r=new FileReader();r.onload=e=>fin(e.target.result);r.readAsDataURL(fi.files[0]);}else fin(null);
+}
+function excluirFotoEvolucao(id){ if(!confirm('Excluir?'))return; D.saude.evolucao=D.saude.evolucao.filter(x=>x.id!==id); salvar(); abrirEvolucao(); }
+
+// ===== ANSIEDADE =====
+function abrirAnsiedade(){
+  temp.calmaState={pausado:true};
+  telaCheia(`<div class="p-6 text-center min-h-screen flex flex-col items-center justify-center gap-4"><button onclick="fecharModais()" class="absolute top-4 right-4 ico-btn">✖</button><div class="text-lg text-txt2">Calma, você não está sozinho.</div><div class="text-2xl font-black mb-2">Vamos respirar juntos 💚</div><div id="calmaCircle" class="circle-calma">Respira...</div><button onclick="toggleCalma()" class="btn-prim px-6 py-3 mt-2" id="calmaBtn">Iniciar</button><div class="text-sm text-txt2 mt-4 mb-2">Como se sente?</div><div class="grid grid-cols-2 gap-2 w-full max-w-xs"><button onclick="sentimentoCalma('ansioso')" class="card p-3 text-sm">😰 Ansioso</button><button onclick="sentimentoCalma('triste')" class="card p-3 text-sm">😔 Triste</button><button onclick="sentimentoCalma('raiva')" class="card p-3 text-sm">😤 Raiva</button><button onclick="sentimentoCalma('cansado')" class="card p-3 text-sm">😩 Cansado</button></div><button onclick="abrir54321()" class="w-full max-w-xs border border-borda py-3 rounded-2xl mt-2">🧘 Exercício 5-4-3-2-1</button><button onclick="fecharModais();abrirDesabafo()" class="w-full max-w-xs border border-borda py-3 rounded-2xl">✍️ Escrever</button><button onclick="fecharModais();toast('💚 Você é forte')" class="w-full max-w-xs border border-borda py-3 rounded-2xl">🤗 Me abraça</button><button onclick="meSintoMelhor()" class="w-full max-w-xs btn-prim py-3 mt-2">Me sinto melhor ✅</button><button onclick="precisoFalar()" class="w-full max-w-xs border border-alerta text-alerta py-3 rounded-2xl">Ainda tô mal</button></div>`);
+}
+function toggleCalma(){
+  const c=document.getElementById('calmaCircle'), b=document.getElementById('calmaBtn');
+  if(!c)return;
+  if(temp.calmaState.pausado){ temp.calmaState.pausado=false; b.textContent='Pausar'; cicloRespira(); }
+  else { temp.calmaState.pausado=true; b.textContent='Continuar'; c.className='circle-calma'; c.textContent='Pausado'; clearTimeout(temp.calmaTimer); }
+}
+function cicloRespira(){
+  if(temp.calmaState.pausado)return;
+  const c=document.getElementById('calmaCircle'); if(!c)return;
+  c.className='circle-calma breath-in'; c.textContent='Respira...';
+  temp.calmaTimer=setTimeout(()=>{ if(temp.calmaState.pausado)return; c.className='circle-calma'; c.textContent='Segura...';
+    temp.calmaTimer=setTimeout(()=>{ if(temp.calmaState.pausado)return; c.className='circle-calma breath-out'; c.textContent='Solta...';
+      temp.calmaTimer=setTimeout(()=>{ if(!temp.calmaState.pausado) cicloRespira(); },6000);
+    },4000);
+  },4000);
+}
+function sentimentoCalma(tipo){
+  const fr={ansioso:'Respira 4s, segura 4s, solta 6s.',triste:'Tudo bem não estar bem.',raiva:'Raiva passa. Respira.',cansado:'Descansa. Você merece.'};
+  toast(fr[tipo]||'Você é forte');
+}
+function abrir54321(){
+  modal(`<h3 class="font-bold mb-2">Exercício 5-4-3-2-1</h3><div class="text-sm mb-2">5 coisas que VÊ 👀</div><div class="text-sm mb-2">4 coisas que ESCUTA 👂</div><div class="text-sm mb-2">3 coisas que TOCA 🤚</div><div class="text-sm mb-2">2 cheiros 👃</div><div class="text-sm mb-3">1 coisa que PROVA 👅</div><button onclick="fecharModais();abrirAnsiedade()" class="btn-prim w-full py-3">Voltar</button>`);
+}
+function meSintoMelhor(){ ganharXP(20); D.saude.ansiedadeHist.push({data:hojeISO(),sentiu:'melhor'}); salvar(); fecharModais(); toast('+20 XP 💚'); irTab('inicio'); }
+function precisoFalar(){
+  const pc=D.config.pessoaConfianca||{};
+  if(pc.tel){ modal(`<h3 class="font-bold mb-2">Fala com ${pc.nome} 💚</h3><a href="tel:${pc.tel}" class="btn-prim block text-center py-3 mb-2">📞 Ligar</a><button onclick="fecharModais()" class="w-full py-2 text-txt2">Fechar</button>`); }
+  else { modal(`<h3 class="font-bold mb-2">Pessoa de confiança</h3><p class="text-txt2 text-sm mb-3">Cadastre no Perfil. Ou ligue 188 (CVV).</p><a href="tel:188" class="btn-prim block text-center py-3 mb-2">📞 Ligar 188</a><button onclick="fecharModais()" class="w-full py-2 text-txt2">Fechar</button>`); }
+}
+
+// ===== DESABAFO IA =====
+function abrirDesabafo(){
+  const h=D.saude.desabafos;
+  const nome=(D.usuario?.nome||'você').split(' ')[0];
+  telaCheia(`<div class="flex flex-col" style="height:100vh"><div class="flex justify-between items-center p-3 border-b border-borda"><div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full grad-logo flex items-center justify-center text-xl">💚</div><div><div class="font-bold text-sm">IA do LifeHub</div><div class="text-xs text-menta">Online</div></div></div><button onclick="fecharModais()" class="ico-btn">✖</button></div><div class="flex-1 overflow-y-auto p-3" id="chatBox" style="display:flex;flex-direction:column;gap:8px">${h.length?h.map(m=>`<div class="bolha ${m.de==='ia'?'ia':'eu'}">${m.texto}</div>`).join(''):`<div class="bolha ia">Oi ${nome}, tô aqui, pode falar tudo, ninguém vai saber 💚</div><div class="bolha ia">O que aconteceu hoje?</div>`}</div><div class="p-2 border-t border-borda"><div class="scroll-x flex gap-1 pb-2">${['😔 Tô triste','😤 Tô com raiva','😰 Tô ansioso','😩 Tô cansado','💔 Terminei/Briguei','😶 Só quero desabafar'].map(b=>`<button onclick="enviarDesabafo('${b}')" class="chip">${b}</button>`).join('')}</div><div class="flex gap-2"><input id="chatInput" placeholder="Escreve aqui..." onkeydown="if(event.key==='Enter')enviarDesabafo()"><button onclick="enviarDesabafo()" class="btn-prim px-4 py-2">➤</button></div><div class="flex gap-1 mt-2"><button onclick="queimarDesabafo()" class="flex-1 border border-alerta text-alerta py-1.5 rounded-lg text-xs">🔥 Queimar</button><button onclick="salvarDesabafoDiario()" class="flex-1 border border-borda py-1.5 rounded-lg text-xs">💾 Salvar</button><button onclick="fecharModais();abrirAnsiedade()" class="flex-1 border border-secundario text-secundario py-1.5 rounded-lg text-xs">🫂 Ansioso</button></div></div></div>`);
+  setTimeout(()=>{ const cb=document.getElementById('chatBox'); if(cb)cb.scrollTop=cb.scrollHeight; },100);
+}
+function enviarDesabafo(txtRapido){
+  const inp=document.getElementById('chatInput');
+  const txt=txtRapido||(inp?inp.value.trim():'');
+  if(!txt)return;
+  if(inp)inp.value='';
+  D.saude.desabafos.push({de:'eu',texto:txt,data:Date.now()});
+  salvar();
+  const resposta=iaResposta(txt);
+  setTimeout(()=>{ D.saude.desabafos.push({de:'ia',texto:resposta,data:Date.now()}); salvar(); abrirDesabafo(); },600);
+  abrirDesabafo();
+}
+function iaResposta(txt){
+  const t=txt.toLowerCase();
+  const nome=(D.usuario?.nome||'você').split(' ')[0];
+  if(/me matar|suicid|me machucar|não aguento|nao aguento|sumir|desaparecer|acabar com tudo/.test(t)) return `Ei ${nome}, eu tô aqui com você, você importa muito. Fala agora com um adulto de confiança que você gosta, ou liga 188 (CVV) que eles te ouvem 24h. Você não está sozinho. 💚`;
+  if(/triste|chorando|mal|deprimid/.test(t)) return `Faz total sentido você se sentir assim, ${nome}. É normal. Quer me contar o que aconteceu?`;
+  if(/raiva|ódio|odio|irritad|puto/.test(t)) return `Entendo, ${nome}. Sentir raiva é normal. O que te deixou assim?`;
+  if(/ansios|nervos|aflit|pânico|panico/.test(t)) return `Respira comigo, ${nome}. Inspira 4s, segura 4s, solta 6s. Tô aqui. Quer usar a tela de calma?`;
+  if(/cansad|exaust|sem forças|sem forcas/.test(t)) return `Você merece descanso, ${nome}. Já tentou parar 5 minutos e respirar?`;
+  if(/briguei|briga|terminei|discuti/.test(t)) return `Situações assim machucam. Como você tá se sentindo agora, ${nome}?`;
+  if(/obrigad|valeu|melhor/.test(t)) return `Fico feliz, ${nome}! Você é forte. 💚`;
+  if(/oi|olá|ola|ei/.test(t)) return `Oi ${nome}, tô aqui. Pode falar tudo, ninguém vai saber 💚`;
+  return `Entendi, ${nome}. Quer me contar mais um pouco? Tô aqui pra ouvir.`;
+}
+function queimarDesabafo(){
+  if(!confirm('Queimar todo o desabafo?'))return;
+  D.saude.desabafos=[]; salvar();
+  const box=document.getElementById('chatBox');
+  if(box){box.classList.add('burn'); setTimeout(()=>{ fecharModais(); toast('Queimado 🔥'); },800);}
+  else { fecharModais(); toast('Queimado 🔥'); }
+}
+function salvarDesabafoDiario(){
+  if(!D.saude.desabafos.length){toast('Nada para salvar');return;}
+  D.saude.diario.push({data:Date.now(),conversa:D.saude.desabafos.slice()});
+  salvar(); toast('Salvo 💾');
+}
+
+// ===== PERFIL =====
+function renderPerfil(){
+  const u=D.usuario||{};
+  const pc=D.config.pessoaConfianca||{};
+  return `<div class="fade">
+    <h1 class="font-black text-2xl mb-4">Perfil</h1>
+    <div class="card p-4 text-center mb-4">
+      <div class="w-20 h-20 rounded-full grad-logo mx-auto flex items-center justify-center text-3xl font-black text-bg overflow-hidden mb-2">${u.foto?`<img src="${u.foto}" style="width:100%;height:100%;object-fit:cover;">`:'L'}</div>
+      <div class="font-bold text-xl">${u.nome||'Usuário'}</div>
+      <div class="text-txt2 text-sm">${u.email||''}</div>
+      <div class="mt-3 text-sm"><span class="text-destaque font-bold">Nível ${nivel()}</span> • ${D.config.xp||0} XP</div>
+      <div class="prog-bg h-2 mt-2"><div class="prog-fill" style="width:${((D.config.xp||0)%100)}%"></div></div>
+    </div>
+    <button onclick="editarPerfil()" class="w-full card p-3 text-left mb-2">✏️ Editar Perfil</button>
+    <button onclick="editarPessoaConfianca()" class="w-full card p-3 text-left mb-2">💚 Pessoa de confiança ${pc.nome?'('+pc.nome+')':''}</button>
+    <button onclick="abrirEvolucao()" class="w-full card p-3 text-left mb-2">📸 Minha Evolução</button>
+    <button onclick="abrirAgendaTreinos()" class="w-full card p-3 text-left mb-2">📅 Agenda de Treinos</button>
+    <button onclick="mudarSenha()" class="w-full card p-3 text-left mb-2">🔑 Mudar Senha</button>
+    <button onclick="mudarPin()" class="w-full card p-3 text-left mb-2">🔒 Mudar PIN</button>
+    <button onclick="toggleEsconder()" class="w-full card p-3 text-left mb-2">👁️ ${D.config.esconder?'Mostrar':'Esconder'} valores</button>
+    <button onclick="abrirIA()" class="w-full card p-3 text-left mb-2">🤖 IA Coach</button>
+    <button onclick="exportarDados()" class="w-full card p-3 text-left mb-2">📤 Exportar</button>
+    <button onclick="sair()" class="w-full card p-3 text-left mb-2 text-alerta">🚪 Sair</button>
+    <button onclick="excluirConta()" class="w-full card p-3 text-left text-alerta">🗑️ Excluir conta</button>
+    <div class="text-center text-txt2 text-xs mt-6">LifeHub v1.0 • 100% privado</div>
+  </div>`;
+}
+function editarPerfil(){
+  const u=D.usuario||{};
+  modal(`<h3 class="font-bold mb-3">Editar Perfil</h3>
+    <input id="epNome" value="${u.nome||''}" placeholder="Nome">
+    <input id="epEmail" value="${u.email||''}" placeholder="E-mail" class="mt-2">
+    <textarea id="epBio" rows="2" class="mt-2" placeholder="Bio">${u.bio||''}</textarea>
+    <input id="epCidade" value="${u.cidade||''}" placeholder="Cidade" class="mt-2">
+    <button onclick="salvarPerfil()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarPerfil(){
+  D.usuario.nome=document.getElementById('epNome').value.trim();
+  D.usuario.email=document.getElementById('epEmail').value.trim();
+  D.usuario.bio=document.getElementById('epBio').value;
+  D.usuario.cidade=document.getElementById('epCidade').value;
+  salvar(); fecharModais(); toast('Atualizado'); irTab('perfil');
+}
+function editarPessoaConfianca(){
+  const pc=D.config.pessoaConfianca||{};
+  modal(`<h3 class="font-bold mb-3">Pessoa de Confiança</h3>
+    <input id="pcNome" value="${pc.nome||''}" placeholder="Nome">
+    <input id="pcTel" value="${pc.tel||''}" placeholder="Telefone" inputmode="tel" class="mt-2">
+    <button onclick="salvarPessoaConfianca()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarPessoaConfianca(){
+  D.config.pessoaConfianca={nome:document.getElementById('pcNome').value.trim(),tel:document.getElementById('pcTel').value.trim()};
+  salvar(); fecharModais(); toast('Salvo'); irTab('perfil');
+}
+function mudarSenha(){
+  modal(`<h3 class="font-bold mb-3">Mudar Senha</h3>
+    <input id="msAtual" type="password" placeholder="Atual">
+    <input id="msNova" type="password" placeholder="Nova" class="mt-2"><div id="errMs" class="err"></div>
+    <button onclick="salvarNovaSenha()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarNovaSenha(){
+  const a=document.getElementById('msAtual').value, n=document.getElementById('msNova').value;
+  if(D.usuario.senha&&D.usuario.senha!==a){document.getElementById('errMs').textContent='Senha atual incorreta';return;}
+  if(n.length<8){document.getElementById('errMs').textContent='Mínimo 8 caracteres';return;}
+  D.usuario.senha=n; salvar(); fecharModais(); toast('Alterada');
+}
+function mudarPin(){
+  modal(`<h3 class="font-bold mb-3">Mudar PIN</h3>
+    <input id="mpAtual" type="password" maxlength="4" placeholder="Atual">
+    <input id="mpNovo" type="password" maxlength="4" placeholder="Novo" class="mt-2"><div id="errMp" class="err"></div>
+    <button onclick="salvarNovoPin()" class="btn-prim w-full py-3 mt-3">Salvar</button>
+    <button onclick="fecharModais()" class="w-full py-2 text-txt2 mt-2">Cancelar</button>`);
+}
+function salvarNovoPin(){
+  if(D.pin && document.getElementById('mpAtual').value!==D.pin){document.getElementById('errMp').textContent='PIN atual incorreto';return;}
+  const p=document.getElementById('mpNovo').value;
+  if(!/^\d{4}$/.test(p)){document.getElementById('errMp').textContent='4 dígitos';return;}
+  D.pin=p; salvar(); fecharModais(); toast('PIN alterado');
+}
+function toggleEsconder(){ D.config.esconder=!D.config.esconder; salvar(); irTab(tabAtual); }
+function exportarDados(){
+  try{ const b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='lifehub_dados.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); toast('Exportado'); }catch(e){ toast('Erro'); }
+}
+function sair(){ if(!confirm('Sair?'))return; D.logado=false; salvar(); document.getElementById('app').classList.add('hide'); document.getElementById('screenLogin').classList.remove('hide'); fecharModais(); }
+function excluirConta(){
+  if(!confirm('Excluir conta?'))return;
+  if(!confirm('Confirmar?'))return;
+  localStorage.removeItem(KEY); D=dadosPadrao(); salvar();
+  document.getElementById('app').classList.add('hide'); document.getElementById('screenLogin').classList.remove('hide'); fecharModais();
+}
+function abrirIA(){
+  const mes=mesAtual();
+  const rec=D.dinheiro.receitas.filter(r=>r.data.startsWith(mes)).reduce((a,r)=>a+(+r.valor||0),0);
+  const des=D.dinheiro.despesas.filter(r=>r.data.startsWith(mes)).reduce((a,r)=>a+(+r.valor||0),0);
+  const ct=cofreTotal(), cm=cofreMeta();
+  const agua=D.saude.agua||0;
+  const sonoHoje=D.saude.sono.find(s=>s.data===hojeISO());
+  const agHoje=treinoAgendadoHoje();
+  const msgs=[`Olá ${D.usuario.nome.split(' ')[0]}! Você tem ${fmtR(ct)} no cofre. Continue focado! 🎯`,agua>=8?'Meta de água batida! 💧':'Faltam '+(8-agua)+' copos 💧',des>rec?'Gastou mais do que ganhou 📉':'Está economizando! 🔒',ct<cm?`Faltam ${fmtR(cm-ct)} para a meta 💪`:'Meta batida! 🎉',sonoHoje?`Seu sono hoje foi ${sonoHoje.qual} (${sonoHoje.horas}h). ${sonoHoje.qual==='Ruim'?'Tenta dormir mais cedo hoje!':sonoHoje.qual==='Ótimo'?'Parabéns!':'Tente chegar em 8h.'}`:'Registre seu sono hoje! 😴',agHoje?`Você tem treino agendado hoje: ${agHoje.partes.join(' + ')} 🔥`:'Que tal agendar um treino? 📅','Pequenos hábitos constroem grandes resultados ✨'];
+  modal(`<h3 class="font-bold mb-3">🤖 IA Coach</h3><div class="space-y-2 mb-3">${msgs.map(m=>`<div class="card p-3 text-sm">${m}</div>`).join('')}</div><button onclick="fecharModais()" class="btn-prim w-full py-3">Valeu!</button>`);
+}
+
+// ===== PWA + INIT =====
+function criarManifest(){
+  try{
+    const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,192,192);g.addColorStop(0,'#C6FF00');g.addColorStop(1,'#00E5A0');x.fillStyle=g;x.fillRect(0,0,192,192);
+    x.fillStyle='#0B0F1A';x.font='bold 120px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('L',96,100);
+    const i192=c.toDataURL();
+    const c2=document.createElement('canvas');c2.width=c2.height=512;const x2=c2.getContext('2d');
+    const g2=x2.createLinearGradient(0,0,512,512);g2.addColorStop(0,'#C6FF00');g2.addColorStop(1,'#00E5A0');x2.fillStyle=g2;x2.fillRect(0,0,512,512);
+    x2.fillStyle='#0B0F1A';x2.font='bold 320px sans-serif';x2.textAlign='center';x2.textBaseline='middle';x2.fillText('L',256,270);
+    const i512=c2.toDataURL();
+    const m={name:'LifeHub',short_name:'LifeHub',display:'standalone',start_url:'/',theme_color:'#0B0F1A',background_color:'#0B0F1A',icons:[{src:i192,sizes:'192x192',type:'image/png'},{src:i512,sizes:'512x512',type:'image/png'}]};
+    const b=new Blob([JSON.stringify(m)],{type:'application/json'});
+    const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);
+  }catch(e){}
+}
+function registrarSW(){
+  try{
+    const s='self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>self.clients.claim());self.addEventListener("fetch",e=>{});';
+    const b=new Blob([s],{type:'application/javascript'});
+    if('serviceWorker' in navigator) navigator.serviceWorker.register(URL.createObjectURL(b)).catch(()=>{});
+  }catch(e){}
+}
+(function init(){
+  try{
+    carregar(); criarManifest(); registrarSW();
+    if(D.saude.treinoHoje && D.saude.treinoHoje.data!==hojeISO()) D.saude.treinoHoje=null;
+    if(D.saude.dietaHoje && D.saude.dietaHoje.data!==hojeISO()) D.saude.dietaHoje=null;
+    salvar();
+    if(D.logado&&D.usuario) iniciarApp();
+    else document.getElementById('screenLogin').classList.remove('hide');
+  }catch(e){ console.error(e); document.getElementById('screenLogin').classList.remove('hide'); }
+})();
+</script>
+</body>
+</html>
